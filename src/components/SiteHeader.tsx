@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { Tresc } from './tresc';
+import NavSupport, { NavSupportMenu } from './support/NavSupport';
 
 export function SiteHeader({ t }: { t: Tresc }) {
   const [open, setOpen] = useState(false);
@@ -84,6 +85,7 @@ export function SiteHeader({ t }: { t: Tresc }) {
         </nav>
 
         <div className="masthead-tools">
+          <NavSupport text={t.support} />
           {languageLink}
           <button
             type="button"
@@ -108,6 +110,9 @@ export function SiteHeader({ t }: { t: Tresc }) {
               </li>
             ))}
           </ul>
+          <div className="wrap">
+            <NavSupportMenu text={t.support} />
+          </div>
         </nav>
       )}
     </header>

@@ -1,4 +1,5 @@
 import type { Tresc } from './tresc';
+import SupportLinks from './support/SupportLinks';
 import { CentreCircle } from './Drawings';
 
 export function SiteFooter({ t }: { t: Tresc }) {
@@ -31,6 +32,10 @@ export function SiteFooter({ t }: { t: Tresc }) {
               <li>{t.stopka.miasto}</li>
             </ul>
           </div>
+        </div>
+
+        <div className="foot-support">
+          <SupportLinks text={t.support} />
         </div>
 
         <div className="foot-base">
