@@ -1,11 +1,40 @@
 # EzScout
 
-> EzScout is a demo football-scouting site by Dawid Olko: scouting reports and match analysis, with data collected by hand and conclusions written by an analyst. It is a static site in English and Polish.
+> EzScout is a demonstration project by Dawid Olko: a football scouting desk that turns match events recorded by hand into a heat map, figures and a report to print. It runs in the browser, in English and Polish. There is no agency or customer behind it, the players in the examples are made up, and nothing recorded is sent anywhere.
 
-## Pages
+## Pages in English
 
-- [Home (English)](https://ezscout.dawidolko.pl/): report types, how the process works, track record and contact form
-- [Home (Polish)](https://ezscout.dawidolko.pl/pl/): the same page in Polish
+- [Home](https://ezscout.dawidolko.pl/): Record passes, shots, duels and touches on a pitch. EzScout turns them into a heat map, figures and a scouting report to print. A demonstration project.
+- [Scouting desk](https://ezscout.dawidolko.pl/desk/): A pitch to record one player: passes, shots, duels and touches by mouse, finger or keyboard, with a match clock, a timeline, a heat map and undo.
+- [Player report](https://ezscout.dawidolko.pl/report/): The scouting report of one player: key figures, pitch, heat map, activity through the match, ratings and a verdict. Print it or save it as JSON or CSV.
+- [Comparison](https://ezscout.dawidolko.pl/compare/): Two scouting reports next to each other: figures per 90 minutes, two heat maps and two sets of ratings, with a warning when a sample is too small.
+- [Report template](https://ezscout.dawidolko.pl/scouting-report-template/): A one page football scouting report template with a pitch, tally boxes, ratings and room for notes. Print it for the stand or fill it in on the desk.
+- [Guides](https://ezscout.dawidolko.pl/guides/): Four short guides: how to write a scouting report, how to read a heat map, what to watch by position and what each match event means here.
+- [How to write a report](https://ezscout.dawidolko.pl/guides/how-to-write-a-scouting-report/): What belongs in a football scouting report, in what order, and how to keep what you saw apart from what you think. With an example paragraph.
+- [How to read a heat map](https://ezscout.dawidolko.pl/guides/how-to-read-a-heat-map/): What a football heat map shows and what it hides, how this one is drawn, and three mistakes that turn a pretty picture into a wrong conclusion.
+- [What scouts look for](https://ezscout.dawidolko.pl/guides/what-scouts-look-for/): What to watch in a goalkeeper, full-back, centre-back, midfielder, winger and striker, and which of it a pitch full of events can show.
+- [Event definitions](https://ezscout.dawidolko.pl/guides/match-event-definitions/): How EzScout counts a pass, a progressive pass, a shot on target, a duel and a touch, why other sources count differently, and what per 90 means.
+- [About](https://ezscout.dawidolko.pl/about/): EzScout is a portfolio project by Dawid Olko. What works, what is made up, how the figures are counted and what happens to the reports you make.
+
+## Pages in Polish
+
+- [Start](https://ezscout.dawidolko.pl/pl/): Zaznaczaj na boisku podania, strzały, pojedynki i kontakty. EzScout zamienia je w mapę ciepła, liczby i raport skautingowy do druku. Projekt pokazowy.
+- [Stanowisko](https://ezscout.dawidolko.pl/pl/stanowisko/): Boisko do zapisu gry jednego zawodnika: podania, strzały, pojedynki i kontakty myszą, palcem lub z klawiatury. Zegar, oś czasu i mapa ciepła.
+- [Raport](https://ezscout.dawidolko.pl/pl/raport/): Raport o jednym zawodniku: liczby, boisko, mapa ciepła, aktywność w czasie meczu, oceny i wniosek. Wydrukuj go albo zapisz jako JSON lub CSV.
+- [Porównanie](https://ezscout.dawidolko.pl/pl/porownanie/): Dwa raporty obok siebie: liczby na 90 minut, dwie mapy ciepła i dwa zestawy ocen, z ostrzeżeniem, gdy próba jest za mała.
+- [Szablon raportu](https://ezscout.dawidolko.pl/pl/szablon-raportu-skauta/): Jednostronicowy szablon raportu skauta: boisko, tabela do kresek, oceny i miejsce na notatki. Wydrukuj go na trybuny albo wypełnij na ekranie.
+- [Poradnik](https://ezscout.dawidolko.pl/pl/poradnik/): Cztery krótkie teksty: jak napisać raport skautingowy, jak czytać mapę ciepła, na co patrzeć na każdej pozycji i co znaczą zdarzenia.
+- [Jak napisać raport](https://ezscout.dawidolko.pl/pl/poradnik/jak-napisac-raport-skautingowy/): Co powinno znaleźć się w raporcie skautingowym, w jakiej kolejności i jak oddzielić to, co widzisz, od tego, co sądzisz. Z przykładowym akapitem.
+- [Jak czytać mapę ciepła](https://ezscout.dawidolko.pl/pl/poradnik/jak-czytac-mape-ciepla/): Co pokazuje mapa ciepła piłkarza, a co ukrywa, jak powstaje ta na stronie i jakie trzy błędy zamieniają ładny obrazek w zły wniosek.
+- [Na co patrzy skaut](https://ezscout.dawidolko.pl/pl/poradnik/na-co-patrzy-skaut/): Na co patrzeć u bramkarza, bocznego i środkowego obrońcy, pomocnika, skrzydłowego i napastnika oraz co z tego widać na boisku ze zdarzeniami.
+- [Definicje zdarzeń](https://ezscout.dawidolko.pl/pl/poradnik/definicje-zdarzen-meczowych/): Jak EzScout liczy podanie, podanie progresywne, strzał celny, pojedynek i kontakt, dlaczego inni liczą inaczej i co znaczy na 90 minut.
+- [O projekcie](https://ezscout.dawidolko.pl/pl/o-projekcie/): EzScout to projekt do portfolio Dawida Olko. Co działa, co jest zmyślone, jak liczone są liczby i co dzieje się z raportami, które zrobisz.
+
+## Definitions
+
+- Pitch: 105 by 68 metres in every report. The player always attacks in the same direction.
+- Progressive pass: completed, and at least 10 metres closer to the centre of the goal, or entering the penalty area from outside. Other sources use other rules.
+- Per 90 minutes: the count divided by the minutes played, times 90.
 
 ## Author
 
