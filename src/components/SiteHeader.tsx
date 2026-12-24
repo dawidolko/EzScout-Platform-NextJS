@@ -21,7 +21,7 @@ export function SiteHeader({ t }: { t: Tresc }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  /* The tab of the section in view comes forward, like a folder opened at that divider. */
+  /* The link of the section in view is marked. */
   useEffect(() => {
     const sections = ['oferta', 'jak-dzialamy', 'skutecznosc', 'faq', 'kontakt'].flatMap((id) => {
       const el = document.getElementById(id);
@@ -67,17 +67,17 @@ export function SiteHeader({ t }: { t: Tresc }) {
           EzScout
         </a>
 
-        <nav aria-label={t.menu.etykieta} className="tabs">
+        <nav aria-label={t.menu.etykieta} className="nav">
           <ul>
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="tab" aria-current={current === l.href ? 'location' : undefined}>
+                <a href={l.href} aria-current={current === l.href ? 'location' : undefined}>
                   {l.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href="#kontakt" className="tab tab--order" aria-current={current === '#kontakt' ? 'location' : undefined}>
+              <a href="#kontakt" className="btn btn--small" aria-current={current === '#kontakt' ? 'location' : undefined}>
                 {t.nav.cta}
               </a>
             </li>

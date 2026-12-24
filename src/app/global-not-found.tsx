@@ -19,18 +19,15 @@ export default function GlobalNotFound() {
       </head>
       <body>
         <main id="main-content" className="missing wrap">
-          <h1 className="sheet-tab">Page not found</h1>
-          <div className="sheet">
-            <p className="stamp stamp--verdict">404</p>
-            <p className="sheet-lead">The address may be mistyped, or the page may have moved.</p>
-            <div className="page-actions">
-              <a href="/" className="btn-stamp">
-                Back to the home page
-              </a>
-              <a href="/pl/" lang="pl" hrefLang="pl" className="link-typed">
-                Strona główna po polsku
-              </a>
-            </div>
+          <h1>Page not found</h1>
+          <p>The address may be mistyped, or the page may have moved.</p>
+          <div className="hero-ways">
+            <a href="/" className="btn">
+              Back to the home page
+            </a>
+            <a href="/pl/" lang="pl" hrefLang="pl" className="btn btn--line">
+              Strona główna po polsku
+            </a>
           </div>
         </main>
       </body>

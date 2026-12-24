@@ -1,7 +1,6 @@
 /*
- * Support block under the routing slip, the masthead support button next to
- * the language switch and its drawer section, in the scouting-file look:
- * chalk on grass in the footer and header, sage paper in the panel.
+ * Support block in the footer, the support button next to the language switch
+ * and its section in the phone menu.
  */
 .sk-support,
 .nsup,
@@ -11,18 +10,18 @@
   --sk-bg: var(--color-pitch-950);
   --sk-bg-hover: var(--color-pitch-850);
   --sk-border: var(--color-chalk-soft);
-  --sk-accent: var(--color-kraft);
+  --sk-accent: var(--color-chalk);
   --sk-focus: var(--color-chalk);
-  --sk-radius: 0;
+  --sk-radius: 4px;
   --nsup-fg: var(--color-ink);
   --nsup-muted: var(--color-ink-soft);
   --nsup-bg: var(--color-paper-light);
   --nsup-hover: var(--color-paper);
-  --nsup-border: var(--color-ink);
+  --nsup-border: var(--color-rule);
   --nsup-accent: var(--color-stamp);
-  --nsup-focus: var(--color-biro);
-  --nsup-radius: 6px;
-  --nsup-pill-radius: 0;
+  --nsup-focus: var(--color-ink);
+  --nsup-radius: 4px;
+  --nsup-pill-radius: 4px;
 }
 
 .foot-support {
@@ -30,7 +29,7 @@
 }
 
 .foot-support .sk-support__lead {
-  font-family: var(--font-type);
+  font-family: var(--font-sans);
 }
 
 .masthead-tools .nsup {
@@ -38,26 +37,25 @@
 }
 
 .masthead-tools .nsup .nsup__btn {
-  min-height: 2.25rem;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--color-chalk-soft);
+  min-height: 2.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-edge);
   background: transparent;
-  color: var(--color-chalk);
-  font-family: var(--font-type);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  --focus: var(--color-chalk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 650;
 }
 
 .masthead-tools .nsup .nsup__btn:hover,
 .masthead-tools .nsup .nsup__btn[aria-expanded='true'] {
-  background: var(--color-chalk);
-  color: var(--color-pitch-950);
+  background: var(--color-ink);
+  color: #fff;
 }
 
 .masthead-tools .nsup .nsup__btn:focus-visible {
-  outline: 2px solid var(--color-chalk);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 @media (min-width: 60rem) {
@@ -69,16 +67,16 @@
 .drawer .nsup-menu {
   --nsup-fg: var(--color-ink);
   --nsup-muted: var(--color-ink);
-  --nsup-bg: var(--color-kraft);
-  --nsup-hover: var(--color-kraft-pale);
-  --nsup-border: var(--color-ink-soft);
+  --nsup-bg: transparent;
+  --nsup-hover: var(--color-paper);
+  --nsup-border: var(--color-rule);
   padding-block: 0.75rem 1rem;
-  border-top: 1px dashed var(--color-ink-soft);
+  border-top: 1px solid var(--color-rule);
 }
 
 .drawer .nsup-menu a {
-  border-bottom: 1px solid var(--color-ink-soft);
-  font-family: var(--font-type);
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-sans);
 }
 
 

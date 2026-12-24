@@ -3,7 +3,9 @@
  *
  * English is the default (route `/`), Polish lives at `/pl/`. Everything,
  * including the skip link and form messages, sits here, so adding a language
- * never means touching a component.
+ * never means touching a component. The Polish copy leaves here with hard spaces
+ * after one-letter words and between a number and what it counts, so a line never
+ * ends on them.
  */
 
 export type Jezyk = 'en' | 'pl';
@@ -25,9 +27,7 @@ export type Tresc = {
   menu: { otworz: string; zamknij: string; etykieta: string; etykietaMobil: string };
   jezyk: { etykieta: string; drugi: string; drugiHref: string; drugiLang: string };
   hero: {
-    nadtytul: string;
-    tytul1: string;
-    tytul2: string;
+    tytul: string;
     opis: string;
     ctaGlowne: string;
     ctaDrugie: string;
@@ -55,16 +55,9 @@ export type Tresc = {
     sukces: string;
   };
   stopka: { opis: string; serwis: string; kontakt: string; godziny: string; miasto: string; prawa: string; autor: string };
-  dossier: {
-    confidential: string;
-    positionMap: string;
-    positionMapAlt: string;
-    conclusion: string;
-    noteCrosses: string;
-    notePress: string;
-    noteMisses: string;
-    moveAlt: string;
-  };
+  mecz: { alt: string; podpis: string; uwagi: { tytul: string; opis: string }[] };
+  przyklad: { tytul: string; opis: string; wniosek: string; mapa: string; mapaAlt: string; krycieAlt: string };
+  bramkarzAlt: string;
 };
 
 const EN: Tresc = {
@@ -76,9 +69,7 @@ const EN: Tresc = {
   menu: { otworz: 'Menu', zamknij: 'Close', etykieta: 'Main', etykietaMobil: 'Main (mobile)' },
   jezyk: { etykieta: 'Language', drugi: 'PL', drugiHref: '/pl/', drugiLang: 'pl' },
   hero: {
-    nadtytul: 'Football scouting',
-    tytul1: 'A report that says',
-    tytul2: 'whether he is worth buying',
+    tytul: 'A report that says whether he is worth buying',
     opis:
       'We collect match data by hand, minute by minute, and the conclusions are written by the ' +
       'analyst who watched the game. You get a PDF with a rating, a tactical profile and a plain ' +
@@ -87,7 +78,7 @@ const EN: Tresc = {
     ctaDrugie: 'How we work',
     kartaNadtytul: 'Player report',
     kartaTytul: 'Centre-back, 21',
-    kartaZnacznik: 'RECOMMENDED',
+    kartaZnacznik: 'Recommended',
     kartaOceny: [['Aerial duels', 86], ['Progression on the ball', 71], ['Positioning off the ball', 64], ['One-v-one defending', 78]],
     kartaWniosek:
       'Dominant in the air and reads crosses well. Loses his shape against a high press; ready ' +
@@ -164,16 +155,24 @@ const EN: Tresc = {
     prawa: 'EzScout. Portfolio project, demonstration site.',
     autor: 'Built by',
   },
-  dossier: {
-    confidential: 'Confidential',
-    positionMap: 'Position map',
-    positionMapAlt: 'Chalk drawing of a half pitch marking where the centre-back stands and the duels he wins in front of his goal.',
-    conclusion: 'Conclusion',
-    noteCrosses: 'reads crosses well',
-    notePress: 'loses his shape against a high press',
-    noteMisses: 'the misses go on file too',
-    moveAlt: 'Chalk drawing of a move across a pitch with three marked points: enquiry, observation and report.',
+  mecz: {
+    alt: 'A friendly match seen from the stand: defenders in red and white stripes and forwards in yellow in front of the goal, the goalkeeper by the near post.',
+    podpis: 'Photo: a friendly in Algiers, 2018. U.S. Navy, public domain.',
+    uwagi: [
+      { tytul: 'Marking', opis: 'Number 3 stands between his man and the goal. We note how much room he leaves each time the ball goes wide.' },
+      { tytul: 'Run into the box', opis: 'A forward and a defender set off together. We note who sees the ball first and who only follows the other.' },
+      { tytul: 'Goalkeeper', opis: 'He covers the near post. We note where he stands when the cross comes in and when he decides to leave his line.' },
+    ],
   },
+  przyklad: {
+    tytul: 'What you get',
+    opis: 'A page from a sample report. The player is invented, the layout is the one you receive.',
+    wniosek: 'Conclusion',
+    mapa: 'Where he wins his duels',
+    mapaAlt: 'Drawing of a half pitch marking where the centre-back stands and the duels he wins in front of his goal.',
+    krycieAlt: 'A defender with number 3 stands between a forward with number 19 and the goal.',
+  },
+  bramkarzAlt: 'A goalkeeper in blue moves towards his near post.',
 };
 
 const PL: Tresc = {
@@ -185,9 +184,7 @@ const PL: Tresc = {
   menu: { otworz: 'Menu', zamknij: 'Zamknij', etykieta: 'Główna', etykietaMobil: 'Główna (telefon)' },
   jezyk: { etykieta: 'Wersja językowa', drugi: 'EN', drugiHref: '/', drugiLang: 'en' },
   hero: {
-    nadtytul: 'Skauting piłkarski',
-    tytul1: 'Raport, który mówi,',
-    tytul2: 'czy warto go kupić',
+    tytul: 'Raport, który mówi, czy warto go kupić',
     opis:
       'Zbieramy dane z meczów ręcznie, minuta po minucie, a wnioski pisze analityk, który ten mecz ' +
       'obejrzał. Dostajesz PDF z oceną zawodnika, profilem taktycznym i konkretną rekomendacją ' +
@@ -196,7 +193,7 @@ const PL: Tresc = {
     ctaDrugie: 'Jak pracujemy',
     kartaNadtytul: 'Raport zawodnika',
     kartaTytul: 'Środkowy obrońca, 21 lat',
-    kartaZnacznik: 'REKOMENDACJA',
+    kartaZnacznik: 'Rekomendacja: tak',
     kartaOceny: [['Gra w powietrzu', 86], ['Wyprowadzenie piłki', 71], ['Ustawienie bez piłki', 64], ['Pojedynki 1v1', 78]],
     kartaWniosek:
       'Dominuje w powietrzu i czyta dośrodkowania. Przy wysokim pressingu gubi ustawienie; do ' +
@@ -273,16 +270,37 @@ const PL: Tresc = {
     prawa: 'EzScout. Projekt portfolio, serwis demonstracyjny.',
     autor: 'Autor:',
   },
-  dossier: {
-    confidential: 'Poufne',
-    positionMap: 'Mapa pozycji',
-    positionMapAlt: 'Kredowy rysunek połowy boiska z miejscem, w którym stoi środkowy obrońca, i pojedynkami wygranymi przed jego bramką.',
-    conclusion: 'Wniosek',
-    noteCrosses: 'czyta dośrodkowania',
-    notePress: 'przy wysokim pressingu gubi ustawienie',
-    noteMisses: 'pomyłki też trafiają do akt',
-    moveAlt: 'Kredowy rysunek akcji na boisku z trzema punktami: zgłoszenie, obserwacja i raport.',
+  mecz: {
+    alt: 'Mecz towarzyski widziany z trybuny: obrońcy w biało-czerwonych pasach i napastnicy na żółto przed bramką, bramkarz przy bliższym słupku.',
+    podpis: 'Zdjęcie: mecz towarzyski w Algierze, 2018. U.S. Navy, domena publiczna.',
+    uwagi: [
+      { tytul: 'Krycie', opis: 'Numer 3 stoi między rywalem a bramką. Notujemy, ile zostawia mu miejsca za każdym razem, gdy piłka idzie do boku.' },
+      { tytul: 'Wejście w pole', opis: 'Napastnik i obrońca ruszają razem. Notujemy, kto pierwszy widzi piłkę, a kto tylko biegnie za rywalem.' },
+      { tytul: 'Bramkarz', opis: 'Pilnuje bliższego słupka. Notujemy, gdzie stoi przy dośrodkowaniu i kiedy decyduje się wyjść z linii.' },
+    ],
   },
+  przyklad: {
+    tytul: 'Co dostajesz',
+    opis: 'Strona z przykładowego raportu. Zawodnik jest zmyślony, układ jest taki, jaki dostaniesz.',
+    wniosek: 'Wniosek',
+    mapa: 'Gdzie wygrywa pojedynki',
+    mapaAlt: 'Rysunek połowy boiska z miejscem, w którym stoi środkowy obrońca, i pojedynkami wygranymi przed jego bramką.',
+    krycieAlt: 'Obrońca z numerem 3 stoi między napastnikiem z numerem 19 a bramką.',
+  },
+  bramkarzAlt: 'Bramkarz w niebieskim stroju przesuwa się w stronę bliższego słupka.',
 };
 
-export const TRESC: Record<Jezyk, Tresc> = { en: EN, pl: PL };
+function twardeSpacje<T>(wartosc: T): T {
+  if (typeof wartosc === 'string') {
+    return wartosc
+      .replace(/(?<![\p{L}\p{N}])([aiouwz]) /giu, '$1\u00a0')
+      .replace(/(\d) (?=[\p{L}\d])/gu, '$1\u00a0') as T;
+  }
+  if (Array.isArray(wartosc)) return wartosc.map(twardeSpacje) as T;
+  if (wartosc && typeof wartosc === 'object') {
+    return Object.fromEntries(Object.entries(wartosc).map(([k, v]) => [k, twardeSpacje(v)])) as T;
+  }
+  return wartosc;
+}
+
+export const TRESC: Record<Jezyk, Tresc> = { en: EN, pl: twardeSpacje(PL) };

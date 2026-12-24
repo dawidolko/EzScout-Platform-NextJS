@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         <script src="/a11y/a11y-panel.js" data-accent="#17583c" defer></script>
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#0b2318" />
+        <meta name="theme-color" content="#ffffff" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <script src="/pwa.js" defer></script>
         <script src="/support/support-button.js" defer></script>

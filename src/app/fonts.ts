@@ -2,9 +2,8 @@ import localFont from 'next/font/local';
 
 /*
  * Self-hosted woff2 subsets with Polish coverage, so the build needs no network
- * and the site makes no external request. Only the serif is preloaded, because it
- * sets the largest text. Courier New has the same advance width as Courier Prime,
- * so the swap moves nothing, and the handwriting face appears only in margin notes.
+ * and the site makes no external request: a slab serif for headings and names,
+ * a sans for everything that is read or compared.
  */
 const serif = localFont({
   src: './fonts/besley-var-pl.woff2',
@@ -15,25 +14,13 @@ const serif = localFont({
   fallback: ['Georgia', 'Cambria', 'serif'],
 });
 
-const typewriter = localFont({
-  src: [
-    { path: './fonts/courier-prime-400-pl.woff2', weight: '400' },
-    { path: './fonts/courier-prime-700-pl.woff2', weight: '700' },
-  ],
+const sans = localFont({
+  src: './fonts/public-sans-var-pl.woff2',
+  weight: '100 900',
   display: 'swap',
-  preload: false,
-  adjustFontFallback: false,
-  variable: '--font-courier-prime',
-  fallback: ['Courier New', 'Courier', 'monospace'],
+  variable: '--font-public-sans',
+  adjustFontFallback: 'Arial',
+  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
 });
 
-const hand = localFont({
-  src: './fonts/caveat-600-pl.woff2',
-  weight: '600',
-  display: 'swap',
-  preload: false,
-  variable: '--font-caveat',
-  fallback: ['Bradley Hand', 'Segoe Print', 'cursive'],
-});
-
-export const fontVariables = `${serif.variable} ${typewriter.variable} ${hand.variable}`;
+export const fontVariables = `${serif.variable} ${sans.variable}`;

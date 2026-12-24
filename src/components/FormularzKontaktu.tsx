@@ -94,7 +94,7 @@ export function FormularzKontaktu({ t }: { t: Tresc }) {
       </div>
 
       <div className="form-foot">
-        <button type="submit" className="btn-stamp">
+        <button type="submit" className="btn">
           {t.kontakt.wyslij}
         </button>
 

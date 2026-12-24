@@ -25,8 +25,9 @@ There is no backend and no database. The whole site is prerendered to files and 
 ## 🎯 Key Features
 
 - **Four packages** — from a single-match screening to a monthly retainer, each with a stated number of matches watched and a stated delivery time.
-- **The hero is an open report** — the headline, a pinned position map, a typed rating sheet, the analyst's margin notes and a stamped verdict sit on one page, so the visitor sees what they are buying before reading a word of the offer.
-- **Packages as a price ledger** — one ruled row per package, with matches watched and delivery time stated in each.
+- **The hero is a match** — a full-width photograph of play in front of goal, with three numbered notes on what an analyst writes down while watching it.
+- **A sample report on the page** — ratings, a map of where duels are won and the written conclusion, so the visitor sees what is being bought before reading the offer.
+- **Packages in rows** — one row per package, with matches watched and delivery time stated in each.
 - **Honest results section** — the copy commits to publishing the misses alongside the hits, because a scouting service without misses is not credible.
 - **CSS-only FAQ** — `<details>` and `<summary>`, no JavaScript, works with the script disabled.
 - **Form that admits what it is** — validation runs in the browser and says plainly that nothing is sent. A demo that pretends to mail is worse than one that does not.
@@ -42,11 +43,11 @@ There is no backend and no database. The whole site is prerendered to files and 
 
 | Hero — the offer in one screen                                                                  | Packages                                                                        |
 | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| ![The EzScout hero as an open report page with a stamped verdict](docs/screenshots/hero.webp)                | ![The four scouting packages as rows of a price ledger](docs/screenshots/oferta.webp)        |
+| ![The EzScout hero: the headline over a match photograph with three numbered notes](docs/screenshots/hero.webp)                | ![The four scouting packages in rows, the most ordered one on green](docs/screenshots/oferta.webp)        |
 
 | How the service works                                                             | Frequently asked questions                                              |
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![The three-step process drawn in chalk as a move across a pitch](docs/screenshots/jak-dzialamy.webp) | ![The FAQ as a typed question and answer transcript on kraft](docs/screenshots/faq.webp) |
+| ![The three steps of an order on a green surface](docs/screenshots/jak-dzialamy.webp) | ![The frequently asked questions as a list that opens](docs/screenshots/faq.webp) |
 
 ---
 
@@ -57,8 +58,8 @@ There is no backend and no database. The whole site is prerendered to files and 
 | `src/app`        | Routing, document metadata, fonts, JSON-LD and the 404 page. Two language routes, fully prerendered. |
 | `src/components` | The page, header, footer and enquiry form. Only the header and the form run in the browser. |
 | `src/components/tresc.ts` | All copy in both languages: packages, process steps, figures and FAQ entries. Editing the offer never means editing markup. |
-| `src/components/Drawings.tsx` | The inline SVG line drawings: position map, tactical move, paper clip and centre circle. |
-| `src/app/globals.css`    | Design tokens and every material on the page. Components use named classes and read tokens from here. |
+| `src/components/Drawings.tsx` | The inline SVG drawings: the duel map of the sample report and the marks over the match photograph. |
+| `src/app/globals.css`    | Design tokens and every surface on the page. Components use named classes and read tokens from here. |
 
 ---
 
@@ -122,24 +123,23 @@ npm run serve      # serve the exported site from out/
 
 ## 🎨 Design
 
-A confidential scouting file lying open on a mown pitch. Every surface is a material with a job, and the page is read as a sequence of documents rather than a stack of sections.
+White paper, deep pitch green and one red that only ever means "order". The photographs carry the page; the interface stays quiet around them.
 
-| Material    | Colour    | Used for                                                                   |
-| ----------- | --------- | -------------------------------------------------------------------------- |
-| Grass       | `#0f2c20` | The desk everything lies on, with faint mowing stripes                     |
-| Sage paper  | `#e8ede0` | Report sheets, with a ruled margin and punched binder holes                |
-| Kraft       | `#d8b872` | The folder, the index tabs and the FAQ divider                             |
-| Chalk       | `#edf1e6` | Tactical line drawings and text on the grass                               |
-| Stamp ink   | `#a81e1a` | Verdicts and the actions that place an order                               |
-| Blue biro   | `#1b3a9c` | The analyst's handwritten margin notes                                     |
+| Colour       | Value     | Used for                                             |
+| ------------ | --------- | ---------------------------------------------------- |
+| White        | `#ffffff` | The page, the sample report and the order form       |
+| Pale green   | `#edf1ed` | Sections that need to stand apart                    |
+| Pitch green  | `#0f3323` | The chosen package, the steps and the footer         |
+| Grass        | `#1c6545` | Rating bars, the duel map and the verdict            |
+| Red          | `#b3201b` | Actions that place an order, and form errors         |
+| Ink          | `#13201a` | Text                                                 |
 
-- **Header:** index tabs standing on the rim of the folder. The tab of the section in view comes forward.
-- **Hero:** one open report page, not a text and card split. The rating scale is typed, one `X` per five points.
-- **Sections:** a price ledger, a chalk tactics board drawn on the grass, a season review typed as a record, a kraft Q and A transcript and a printed order form.
-- **Type:** [Besley](https://github.com/indestructible-type/Besley) for the voice of the service, [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime) for anything typed into a record and [Caveat](https://github.com/googlefonts/caveat) for margin notes only. All three are self-hosted woff2 subsets with Polish coverage in `src/app/fonts`; Caveat is not preloaded.
-- **Motion:** one unprompted moment, the verdict stamp landing after the page loads. The chalk line of the tactics board draws as it scrolls into view. Both are off with reduced motion, and the resting state is the finished drawing.
+- **Hero:** the headline and the offer above one wide photograph. The numbers on it lead to three notes below, and nothing covers the players.
+- **Type:** [Besley](https://github.com/indestructible-type/Besley) for headings and names, [Public Sans](https://github.com/uswds/public-sans) for everything that is read or compared. Both are self-hosted.
+- **Photographs:** three crops of one public domain picture of a real match. Source and author are in [public/img/CREDITS.md](public/img/CREDITS.md).
+- **Polish copy:** one-letter words and numbers keep to the word that follows them, so no line ends on "w" or "48".
 
-Colours live as custom properties in `src/app/globals.css`, defined once. The accessibility panel uses `#17583c` as its accent.
+Colours live as custom properties in `src/app/globals.css`, defined once.
 
 ---
 
@@ -147,7 +147,7 @@ Colours live as custom properties in `src/app/globals.css`, defined once. The ac
 
 - One `<h1>` per page, no skipped heading levels.
 - Skip link as the first focusable element, `<main id="main-content">` as its target.
-- `:focus-visible` rings set per material: chalk on the grass, blue biro on paper and kraft.
+- `:focus-visible` rings on every link, button and field, with a colour that stands out on white and on green.
 - Form errors bound with `aria-describedby` and `aria-invalid`; the message is text, never colour alone.
 - The submitted-state message is announced through `aria-live`.
 - `prefers-reduced-motion` honoured across every transition.
@@ -167,12 +167,12 @@ src/
 │   ├── fonts.ts          font declarations
 │   ├── csp.ts            Content Security Policy
 │   ├── global-not-found.tsx
-│   └── globals.css       design tokens and materials
+│   └── globals.css       design tokens and surfaces
 └── components/
     ├── tresc.ts          all copy in both languages
     ├── StronaGlowna.tsx  every section of the page
-    ├── Drawings.tsx      inline SVG line drawings
-    ├── SiteHeader.tsx    index tabs and the phone menu
+    ├── Drawings.tsx      inline SVG drawings
+    ├── SiteHeader.tsx    navigation and the phone menu
     ├── SiteFooter.tsx
     └── FormularzKontaktu.tsx
 ```

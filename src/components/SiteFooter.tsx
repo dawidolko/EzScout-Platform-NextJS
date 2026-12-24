@@ -1,6 +1,5 @@
 import type { Tresc } from './tresc';
 import SupportLinks from './support/SupportLinks';
-import { CentreCircle } from './Drawings';
 
 export function SiteFooter({ t }: { t: Tresc }) {
   const year = new Date().getFullYear();
@@ -8,8 +7,8 @@ export function SiteFooter({ t }: { t: Tresc }) {
   return (
     <footer className="foot">
       <div className="wrap">
-        <div className="slip">
-          <div className="slip-brand">
+        <div className="foot-row">
+          <div className="foot-brand">
             <p className="wordmark">EzScout</p>
             <p>{t.stopka.opis}</p>
           </div>
@@ -45,7 +44,6 @@ export function SiteFooter({ t }: { t: Tresc }) {
           </p>
         </div>
       </div>
-      <CentreCircle />
     </footer>
   );
 }
