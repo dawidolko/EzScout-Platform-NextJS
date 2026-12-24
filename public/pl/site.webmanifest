@@ -2,13 +2,13 @@
   "id": "/pl/",
   "name": "EzScout",
   "short_name": "EzScout",
-  "description": "Zapisz mecz na boisku i zamień go w raport skautingowy.",
+  "description": "Raporty skautingowe i analizy meczowe dla klubów, agentów i sztabów szkoleniowych.",
   "lang": "pl",
   "start_url": "/pl/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#6d1231",
-  "theme_color": "#6d1231",
+  "background_color": "#0b2318",
+  "theme_color": "#0b2318",
   "icons": [
     {
       "src": "/icon-192.png",

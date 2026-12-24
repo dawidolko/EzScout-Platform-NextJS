@@ -1,37 +1,39 @@
-/* The 404 page. It cannot know the language, so it offers both. */
 import type { Metadata } from 'next';
-import { Root } from './root';
-import { Logo } from '@/components/layout/Logo';
-import { en } from '@/content/en';
-import { pl } from '@/content/pl';
-import { pathOf } from '@/lib/routes';
-
-export { viewport } from './root';
+import './globals.css';
+import { fontVariables } from './fonts';
+import { CONTENT_SECURITY_POLICY } from './csp';
 
 export const metadata: Metadata = {
-  title: 'Page not found | EzScout',
-  description: 'This address does not exist on EzScout.',
+  title: 'Page not found — EzScout',
+  description: 'This address does not exist on EzScout. Go back to the home page or open the Polish version of the site.',
   robots: { index: false, follow: true },
+  referrer: 'strict-origin-when-cross-origin',
 };
 
 export default function GlobalNotFound() {
   return (
-    <Root locale="en">
-      <main id="main-content" className="lost">
-        <Logo />
-        <h1>{en.common.notFound}</h1>
-        <p>{en.common.notFoundText}</p>
-        <a className="button button--main button--big" href={pathOf('home', 'en')}>
-          {en.common.backHome}
-        </a>
-        <div lang="pl">
-          <h2>{pl.common.notFound}</h2>
-          <p>{pl.common.notFoundText}</p>
-          <a className="button button--line button--big" href={pathOf('home', 'pl')}>
-            {pl.common.backHome}
-          </a>
-        </div>
-      </main>
-    </Root>
+    <html lang="en" className={fontVariables}>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
+        <script src="/a11y/a11y-panel.js" data-accent="#17583c" defer></script>
+      </head>
+      <body>
+        <main id="main-content" className="missing wrap">
+          <h1 className="sheet-tab">Page not found</h1>
+          <div className="sheet">
+            <p className="stamp stamp--verdict">404</p>
+            <p className="sheet-lead">The address may be mistyped, or the page may have moved.</p>
+            <div className="page-actions">
+              <a href="/" className="btn-stamp">
+                Back to the home page
+              </a>
+              <a href="/pl/" lang="pl" hrefLang="pl" className="link-typed">
+                Strona główna po polsku
+              </a>
+            </div>
+          </div>
+        </main>
+      </body>
+    </html>
   );
 }
