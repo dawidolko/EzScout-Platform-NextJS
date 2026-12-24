@@ -1,0 +1,571 @@
+/* The desk: one row of report controls, then the pitch with its clock and the panel beside. */
+.desk {
+  padding-top: 16px;
+}
+.desk__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+}
+.desk__bar h1 {
+  margin-right: auto;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.desk__which,
+.desk__acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.desk__which .select {
+  width: 280px;
+}
+.desk__bar .control,
+.desk__bar .button {
+  height: 40px;
+  min-height: 40px;
+}
+.desk__example {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: var(--tint);
+  font-size: 0.9375rem;
+}
+.desk > .note {
+  margin-top: 12px;
+}
+
+.desk__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  margin-top: 16px;
+}
+.desk__pitch {
+  min-width: 0;
+}
+.desk__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px;
+  background: var(--claret);
+  color: #fff;
+  --ink: #fff;
+  --link: var(--sky);
+}
+.kinds {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.kinds label {
+  position: relative;
+}
+.kinds input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.kinds label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border-radius: var(--radius);
+  font-weight: 650;
+}
+.kinds input:hover + span {
+  background: rgb(255 255 255 / 12%);
+}
+.kinds input:checked + span {
+  background: #fff;
+  color: #27101a;
+}
+.kinds input:focus-visible + span {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+.desk__outcome {
+  min-width: 0;
+}
+.desk__outcome .segments__item span {
+  white-space: nowrap;
+}
+.desk__outcome .segments__row {
+  background: rgb(0 0 0 / 25%);
+}
+.desk__outcome .segments__item input:hover + span {
+  background: rgb(255 255 255 / 12%);
+}
+.desk__outcome .segments__item input:checked + span {
+  background: var(--sky);
+  color: #2a0714;
+}
+.desk__steps {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.desk__steps .icon-button {
+  border-color: rgb(255 255 255 / 45%);
+  background: none;
+}
+.desk__steps .icon-button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 14%);
+}
+
+.desk__field {
+  background: var(--grass-out);
+}
+.desk__field[data-heat] {
+  background: var(--pale);
+}
+.field-of-play__ground {
+  position: relative;
+  width: min(100%, (100dvh - 372px) * 1.5);
+  min-width: min(100%, 560px);
+  margin-inline: auto;
+  cursor: crosshair;
+  user-select: none;
+}
+.field-of-play[data-tall] .field-of-play__ground {
+  width: 100%;
+  min-width: 0;
+  max-width: 480px;
+}
+.field-of-play__ground:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--sky);
+}
+.field-of-play__over {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.draft path {
+  stroke: #fff;
+  stroke-width: 0.5;
+  stroke-dasharray: 1.4 0.9;
+}
+.draft circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.6;
+}
+.cross path,
+.cross circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.5;
+}
+.desk__field[data-heat] :is(.draft, .cross) :is(path, circle) {
+  stroke: var(--ink);
+}
+.only-tall {
+  display: none;
+}
+
+.desk__status {
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 48px;
+  padding: 6px 12px;
+  background: var(--tint);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.desk__attack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--soft);
+  font-weight: 600;
+}
+.for-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .for-touch {
+    display: inline;
+  }
+  .for-mouse {
+    display: none;
+  }
+}
+
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}
+.clock__run {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.clock__run:hover {
+  background: var(--accent-press);
+}
+.clock__time {
+  min-width: 5.2ch;
+  margin-inline: 4px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.clock__step {
+  flex: none;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.clock__step:hover:not(:disabled) {
+  background: var(--tint);
+}
+.clock__step:disabled {
+  opacity: 0.4;
+}
+.clock .slider {
+  margin-left: 12px;
+}
+
+.desk__look {
+  display: grid;
+  grid-template-columns: auto 160px minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.desk__look > .field {
+  align-self: start;
+}
+.desk__line-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.desk__line-head h2 {
+  font: 600 0.875rem/1.3 var(--text);
+  letter-spacing: 0;
+}
+.desk__line-head span {
+  color: var(--soft);
+}
+.desk__line-head .link {
+  min-height: 0;
+  margin-left: auto;
+  padding: 0;
+  line-height: 1.3;
+}
+.desk__line .range {
+  margin-inline: 11px;
+}
+.desk__line .minutes {
+  margin: 8px 11px 0;
+  color: var(--soft);
+}
+.desk__now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+
+.desk__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* The panel is as tall as the pitch beside it and scrolls inside. */
+.desk__panel {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 420px;
+  margin-top: 12px;
+  overflow: auto;
+}
+.desk__empty {
+  padding: 32px 16px;
+  border: 1px dashed var(--line-strong);
+  color: var(--soft);
+  text-align: center;
+}
+.event-list {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+}
+.event-list li {
+  border-bottom: 1px solid var(--line);
+}
+.event-list li[data-open] {
+  background: var(--tint);
+}
+.event-list li[data-fresh] {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.event-list li > button {
+  display: grid;
+  grid-template-columns: 48px 20px minmax(0, 1fr) 16px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  line-height: 1.3;
+  text-align: left;
+}
+.event-list li > button:hover {
+  background: var(--tint);
+}
+.event-list li > button:focus-visible {
+  outline-offset: -3px;
+}
+.event-list__time {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.event-list strong {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.event-list small {
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+.event-list .icon {
+  color: var(--soft);
+}
+.event-list button[aria-expanded='true'] > .icon {
+  transform: rotate(180deg);
+}
+.event-form {
+  display: grid;
+  gap: 14px;
+  padding: 8px 12px 16px;
+}
+.event-form .control {
+  max-width: 140px;
+}
+.event-form .button {
+  justify-self: start;
+}
+.judgement {
+  display: grid;
+  gap: 24px;
+  padding: 2px 4px 8px 2px;
+}
+.judgement .segments {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 14px;
+}
+
+@media (min-width: 720px) and (max-width: 1179px) {
+  .desk__bar {
+    flex-wrap: wrap;
+  }
+  .desk__bar h1 {
+    width: 100%;
+  }
+  .desk__acts {
+    margin-left: auto;
+  }
+  .desk__which .select {
+    width: 240px;
+  }
+}
+@media (min-width: 1180px) and (max-width: 1359px) {
+  .desk__main {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+  }
+}
+@media (min-width: 720px) and (max-width: 1359px) {
+  .desk__tools {
+    column-gap: 10px;
+  }
+  .kinds {
+    gap: 2px;
+  }
+  .kinds label > span {
+    padding: 0 10px 0 6px;
+  }
+}
+@media (min-width: 720px) and (max-width: 859px) {
+  .desk__which .select {
+    width: 196px;
+  }
+}
+@media (max-width: 1179px) {
+  .desk__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk__side {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .desk__panel {
+    flex: none;
+    min-height: 0;
+    overflow: visible;
+  }
+  .event-list {
+    position: static;
+    max-height: 480px;
+  }
+}
+@media (max-width: 719px) {
+  .desk {
+    padding-top: 12px;
+  }
+  .desk__bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .desk__bar h1 {
+    font-size: 1.1875rem;
+  }
+  .desk__bar .control,
+  .desk__bar .button {
+    height: 44px;
+    min-height: 44px;
+  }
+  .desk__which .select {
+    flex: 1;
+    width: auto;
+  }
+  .desk__which .button {
+    padding-inline: 12px;
+  }
+  .desk__acts > * {
+    flex: 1;
+  }
+  .desk__acts .button {
+    width: 100%;
+  }
+  .menu-button__list {
+    right: auto;
+    left: 0;
+  }
+  /* The stamp says it; the sentence would push the pitch off the screen. */
+  .desk__example {
+    margin-top: 8px;
+    padding: 0 12px;
+  }
+  .desk__example p {
+    position: absolute;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .desk__example .link {
+    margin-left: auto;
+  }
+  .desk__main,
+  .desk__tools {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .desk__main > * > * {
+    margin-inline: var(--gutter);
+  }
+  .desk__pitch > :is(.desk__tools, .desk__field, .desk__status) {
+    margin-inline: 0;
+  }
+  .desk__tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px var(--gutter);
+  }
+  .kinds {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .kinds label > span {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 56px;
+    padding: 4px 2px;
+    font-size: 0.875rem;
+    line-height: 1.1;
+  }
+  .desk__outcome .segments__item span {
+    padding-inline: 6px;
+    font-size: 0.875rem;
+  }
+  .desk__outcome {
+    min-height: 50px;
+  }
+  .only-wide {
+    display: none;
+  }
+  .only-tall {
+    display: block;
+  }
+  .desk__attack .icon {
+    transform: rotate(-90deg);
+  }
+  .clock {
+    flex-wrap: wrap;
+  }
+  .clock .slider {
+    flex: 1 0 100%;
+    margin-left: 0;
+  }
+  .clock__time {
+    margin-right: auto;
+  }
+  .clock__step {
+    min-height: 44px;
+  }
+  .desk__look {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 16px 12px;
+  }
+  .desk__line {
+    grid-column: 1 / -1;
+  }
+}

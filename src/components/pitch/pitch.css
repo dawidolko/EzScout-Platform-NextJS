@@ -1,0 +1,110 @@
+/* The pitch and the signs on it. Every event has its own shape besides its colour. */
+.pitch {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pitch__out {
+  fill: var(--grass-out);
+}
+.pitch__grass {
+  fill: var(--grass);
+}
+.pitch__grass[data-odd] {
+  fill: var(--grass-odd);
+}
+.pitch__lines {
+  fill: none;
+  stroke: rgb(255 255 255 / 78%);
+  stroke-width: 0.28;
+  stroke-linejoin: round;
+}
+.pitch__spot {
+  fill: rgb(255 255 255 / 78%);
+}
+.pitch--pale .pitch__out,
+.pitch--pale .pitch__grass {
+  fill: var(--pale);
+}
+.pitch--pale .pitch__lines {
+  stroke: var(--pale-line);
+}
+.pitch--pale .pitch__spot {
+  fill: var(--pale-line);
+}
+.heat[data-level='0'] {
+  fill: var(--heat-0);
+}
+.heat[data-level='1'] {
+  fill: var(--heat-1);
+}
+.heat[data-level='2'] {
+  fill: var(--heat-2);
+}
+.heat[data-level='3'] {
+  fill: var(--heat-3);
+}
+.heat[data-level='4'] {
+  fill: var(--heat-4);
+}
+
+[data-type='pass'] {
+  --kind: var(--pass);
+}
+[data-type='shot'] {
+  --kind: var(--shot);
+}
+[data-type='duel'] {
+  --kind: var(--duel);
+}
+[data-type='touch'] {
+  --kind: var(--touch);
+}
+.mark__line {
+  fill: none;
+  stroke: var(--kind);
+  stroke-width: 0.42;
+}
+.mark__head,
+.mark__body {
+  fill: var(--kind);
+}
+.mark[data-bad] .mark__line {
+  stroke-dasharray: 1.3 0.9;
+  opacity: 0.85;
+}
+.mark[data-bad] .mark__body {
+  fill: var(--grass);
+  stroke: var(--kind);
+  stroke-width: 0.45;
+}
+.mark__goal,
+.mark__ring {
+  fill: none;
+  stroke: var(--kind);
+  stroke-width: 0.45;
+}
+.mark__ring {
+  fill: rgb(0 0 0 / 25%);
+  stroke: #fff;
+  stroke-width: 0.6;
+}
+
+/* Signs beside words stand on the page and not on grass, so they get a green plate. */
+.sign {
+  flex: none;
+  display: block;
+  border-radius: 2px;
+  background: var(--grass);
+}
+.sign .mark__line {
+  stroke-width: 2.2;
+}
+.sign[data-bad] .mark__body {
+  fill: var(--grass);
+  stroke: var(--kind);
+  stroke-width: 2;
+}
+.sign[data-bad] .mark__line {
+  stroke-dasharray: 3 2;
+}
