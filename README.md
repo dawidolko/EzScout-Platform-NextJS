@@ -1,89 +1,71 @@
 <p align="center">
-  <a href="https://ezscout.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="EzScout: a football match recorded on a pitch in perspective, with passes flying as white curves" width="100%"></a>
+  <a href="https://ezscout.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="EzScout: web platform. A report that says whether he is worth buying" width="100%"></a>
 </p>
 
 # EzScout
 
-> ⚽ **A football scouting report, straight from the pitch**: mark passes, shots, duels and touches where they happened, and the heat map, the figures and the printed report follow
+> ⚽ **A report that says whether he is worth buying** — scouting reports and match analysis written by an analyst who watched the match, not generated from a stats feed
 
-**EzScout** is a scouting desk for one player in one match. Everything happens in the browser: no account, no server, nothing is sent. It is a **demonstration project**: there is no agency or customer behind it, and the three players in the examples are made up and marked as examples.
+**EzScout** is a product site for a football scouting service: packages, process, results and an enquiry form. The premise is deliberately narrow — data collected by hand, minute by minute, and conclusions written by the person who did the watching. Every section on the page exists to support that one claim.
+
+There is no backend and no database. The whole site is prerendered to files and served by GitHub Pages; the only interactive parts — the mobile menu and the enquiry form — run in the browser.
 
 [![Deploy](https://github.com/dawidolko/EzScout-Platform-NextJS/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/EzScout-Platform-NextJS/actions/workflows/deploy.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![WCAG](https://img.shields.io/badge/WCAG%202.2-AA-16A34A?logo=accessibleicon&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://ezscout.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started) · [Changelog](CHANGELOG.md)
+**[Live site](https://ezscout.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
 
 ---
 
 ## 🎯 Key Features
 
-- **Four events on a real pitch**: drag a pass with the mouse, tap its two ends with a finger, or walk a cross over the grass with the arrow keys. On a phone the pitch stands upright.
-- **A match clock and a timeline**: start and stop it live, or move it by ten seconds with a recorded match. Pull the ends of the timeline to look at any part of the match.
-- **Heat map drawn from the events**, in five levels, with the average position.
-- **Report on one page**: 14 figures with values per 90 minutes, activity by quarter of an hour, five marks, notes and a verdict that stay apart from the figures.
-- **Comparison of two reports**, with a warning when a sample is too small to be fair.
-- **Take it along**: print on A4, save as a file that opens again, or export the events as CSV.
-- **Every step can be undone**, and everything is kept on the device.
-- **A blank template to print** and four guides, one of them with every definition the figures use.
-- **English and Polish**, light and dark, installable, works offline after the first visit.
+- **Four packages** — from a single-match screening to a monthly retainer, each with a stated number of matches watched and a stated delivery time.
+- **The hero is an open report** — the headline, a pinned position map, a typed rating sheet, the analyst's margin notes and a stamped verdict sit on one page, so the visitor sees what they are buying before reading a word of the offer.
+- **Packages as a price ledger** — one ruled row per package, with matches watched and delivery time stated in each.
+- **Honest results section** — the copy commits to publishing the misses alongside the hits, because a scouting service without misses is not credible.
+- **CSS-only FAQ** — `<details>` and `<summary>`, no JavaScript, works with the script disabled.
+- **Form that admits what it is** — validation runs in the browser and says plainly that nothing is sent. A demo that pretends to mail is worse than one that does not.
 
 ---
 
 ## 🖼️ Screenshots
 
-| Home                                                                                             | Scouting desk                                                                            |
-| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| ![Home page with a match played back on the pitch](docs/screenshots/home.webp)                   | ![The desk with the pitch, the clock and the list of events](docs/screenshots/desk.webp) |
-| **Heat map and figures, dark**                                                                   | **Marks and verdict**                                                                    |
-| ![The desk in the dark theme with the heat map and the figures](docs/screenshots/desk-dark.webp) | ![The desk with the marks, the verdict and the notes](docs/screenshots/verdict.webp)     |
-| **Player report**                                                                                | **Comparison**                                                                           |
-| ![The report of the example winger](docs/screenshots/report.webp)                                | ![Two example wingers compared per 90 minutes](docs/screenshots/compare.webp)            |
-| **Template to print**                                                                            | **Guide**                                                                                |
-| ![The blank scouting report template](docs/screenshots/template.webp)                            | ![The guide to heat maps](docs/screenshots/guide.webp)                                   |
-
 <p align="center">
-  <img src="docs/screenshots/phone-home.webp" alt="Home page on a phone" width="30%">
-  <img src="docs/screenshots/phone-desk.webp" alt="The desk with the standing pitch on a phone" width="30%">
-  <img src="docs/screenshots/phone-report.webp" alt="The report on a phone in the dark theme" width="30%">
+  <img src="docs/readme/desktop.webp" alt="EzScout on a desktop screen" width="74%">
+  <img src="docs/readme/mobile.webp" alt="EzScout on a phone" width="22%">
 </p>
 
----
+| Hero — the offer in one screen                                                                  | Packages                                                                        |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| ![The EzScout hero as an open report page with a stamped verdict](docs/screenshots/hero.webp)                | ![The four scouting packages as rows of a price ledger](docs/screenshots/oferta.webp)        |
 
-## 🧮 How the Figures Are Made
-
-1. An event is a kind, a time, a spot in metres on a pitch of 105 by 68 and, for a pass, its end. The player always attacks to the right, so both halves lie on top of each other.
-2. `stats.ts` counts 14 figures. A pass is progressive when it is completed and ends at least 10 metres closer to the goal, or enters the penalty area. A figure with nothing to divide by shows a dash and never 0%.
-3. `heat.ts` puts a small round hill under every event, adds them up and cuts the result at five heights with marching squares. The scale is the player's own busiest place.
-4. Counts in the comparison are per 90 minutes; shares and distances stay as they are.
-5. `files.ts` reads a saved report strictly: anything damaged is dropped, so a strange file cannot break the desk.
-
-Other companies count differently, and the [page with the definitions](https://ezscout.dawidolko.pl/guides/match-event-definitions/) says how, with sources.
+| How the service works                                                             | Frequently asked questions                                              |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ![The three-step process drawn in chalk as a move across a pitch](docs/screenshots/jak-dzialamy.webp) | ![The FAQ as a typed question and answer transcript on kraft](docs/screenshots/faq.webp) |
 
 ---
 
 ## 🧩 Application Layer
 
-| Layer              | Responsibility                                                                  | Where                                                |
-| ------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| **Rules**          | Events, figures, heat map, files, camera of the first screen. No React, tested. | `src/lib`                                            |
-| **State**          | One store: reports, undo, device storage                                        | `src/lib/store.ts`                                   |
-| **Desk**           | Pitch that takes events, clock, list, marks, details                            | `src/components/desk`                                |
-| **Pitch**          | Lines, events and heat map as plain SVG, already in the built page              | `src/components/pitch`                               |
-| **Report**         | The sheet, the comparison and the blank template                                | `src/components/report`                              |
-| **Controls**       | Select, date picker, range, sheet, message                                      | `src/components/ui`                                  |
-| **Texts**          | Both languages, guides, sources                                                 | `src/content`                                        |
-| **Search engines** | Routes, titles, structured data, sitemap                                        | `src/lib/routes.ts`, `src/lib/seo.ts`, `docs/seo.md` |
+| Layer            | Responsibility                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `src/app`        | Routing, document metadata, fonts, JSON-LD and the 404 page. Two language routes, fully prerendered. |
+| `src/components` | The page, header, footer and enquiry form. Only the header and the form run in the browser. |
+| `src/components/tresc.ts` | All copy in both languages: packages, process steps, figures and FAQ entries. Editing the offer never means editing markup. |
+| `src/components/Drawings.tsx` | The inline SVG line drawings: position map, tactical move, paper clip and centre circle. |
+| `src/app/globals.css`    | Design tokens and every material on the page. Components use named classes and read tokens from here. |
 
 ---
 
 ## 🎬 Demo
 
 <p align="center">
-  <img src="docs/readme/demo.webp" alt="Five passes and a goal are marked on the desk, then the heat map shows them" width="80%">
+  <img src="docs/readme/demo.webp" alt="EzScout: a short scroll through the live site" width="80%">
 </p>
 
 ---
@@ -92,22 +74,19 @@ Other companies count differently, and the [page with the definitions](https://e
 
 ### Frontend
 
-- **Next.js 16**: App Router with a full static export
-- **React 19**: Server and Client Components
-- **TypeScript 5**: `strict` mode
-- **Plain CSS** with design tokens, no framework
-- **next/font**: Besley and Libre Franklin (SIL OFL 1.1), 51 KB together, self-hosted with Polish glyphs
-
-### Tooling & Quality
-
-- **ESLint 9** and **Prettier 3**
-- **node:test** for the rules and texts, `tests/export-check.mjs` for the built pages
-- **axe-core** and **Playwright** through `scripts/check-browser.mjs`
+| Technology   | Version | Role                                            |
+| ------------ | ------- | ----------------------------------------------- |
+| Next.js      | 16      | App Router with `output: 'export'`               |
+| React        | 19      | Component model                                  |
+| TypeScript   | 5       | Strict mode, no implicit `any`                   |
+| Tailwind CSS | 4       | Utility layer on top of a token theme            |
 
 ### Infrastructure
 
-- **GitHub Actions**: every check, then the deployment
-- **GitHub Pages**: static hosting on a custom domain
+| Technology     | Role                                             |
+| -------------- | ------------------------------------------------ |
+| GitHub Actions | Typecheck, build and export verification         |
+| GitHub Pages   | Static hosting behind a custom domain            |
 
 ---
 
@@ -115,8 +94,8 @@ Other companies count differently, and the [page with the definitions](https://e
 
 ### Prerequisites
 
-- **Node.js 22.18 or newer**, which runs the TypeScript tests without a build step
-- **npm**
+- Node.js 20 or newer
+- npm 10 or newer
 
 ### 1. Clone the Repository
 
@@ -135,42 +114,45 @@ npm install
 
 ```bash
 npm run dev        # http://localhost:3000
-npm run build      # static export into out/
-npm run serve      # preview the built output on :3000
+npm run verify     # typecheck + production build
+npm run serve      # serve the exported site from out/
 ```
-
-### Available Scripts
-
-| Command                           | Purpose                                                                                                   |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `npm run verify`                  | Everything below that the workflow checks, in order                                                       |
-| `npm run typecheck`               | TypeScript only                                                                                           |
-| `npm run lint`                    | ESLint                                                                                                    |
-| `npm run format` / `format:check` | Prettier                                                                                                  |
-| `npm test`                        | Unit tests of the rules and texts                                                                         |
-| `npm run check:export`            | Reads every page in `out/`: titles, links, languages, structured data                                     |
-| `npm run check:browser`           | axe, six widths and the main features in a headless browser (needs Playwright, see `scripts/browser.mjs`) |
-| `npm run images:render`           | Share pictures, icons and the pictures of this file                                                       |
 
 ---
 
 ## 🎨 Design
 
-- **A ground on match day.** Claret `#6D1231`, sky `#9BD3F0`, grass `#236B42` and white, like a home shirt. In the dark theme the page turns into the pitch at night and sky becomes the main colour.
-- **The picture is the product.** The first screen plays the example match event by event, and a click on the grass adds one more. The same drawing serves the desk, the report, the printer and the share pictures.
-- **Shape before colour.** A pass is an arrow, a shot a large dot, a duel a square, a touch a small dot. Hollow or dashed means it failed.
-- **Type.** Besley, a slab like the ones in match programmes, over Libre Franklin.
-- **Motion.** Passes fly once. `prefers-reduced-motion` shows the finished match.
+A confidential scouting file lying open on a mown pitch. Every surface is a material with a job, and the page is read as a sequence of documents rather than a stack of sections.
+
+| Material    | Colour    | Used for                                                                   |
+| ----------- | --------- | -------------------------------------------------------------------------- |
+| Grass       | `#0f2c20` | The desk everything lies on, with faint mowing stripes                     |
+| Sage paper  | `#e8ede0` | Report sheets, with a ruled margin and punched binder holes                |
+| Kraft       | `#d8b872` | The folder, the index tabs and the FAQ divider                             |
+| Chalk       | `#edf1e6` | Tactical line drawings and text on the grass                               |
+| Stamp ink   | `#a81e1a` | Verdicts and the actions that place an order                               |
+| Blue biro   | `#1b3a9c` | The analyst's handwritten margin notes                                     |
+
+- **Header:** index tabs standing on the rim of the folder. The tab of the section in view comes forward.
+- **Hero:** one open report page, not a text and card split. The rating scale is typed, one `X` per five points.
+- **Sections:** a price ledger, a chalk tactics board drawn on the grass, a season review typed as a record, a kraft Q and A transcript and a printed order form.
+- **Type:** [Besley](https://github.com/indestructible-type/Besley) for the voice of the service, [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime) for anything typed into a record and [Caveat](https://github.com/googlefonts/caveat) for margin notes only. All three are self-hosted woff2 subsets with Polish coverage in `src/app/fonts`; Caveat is not preloaded.
+- **Motion:** one unprompted moment, the verdict stamp landing after the page loads. The chalk line of the tactics board draws as it scrolls into view. Both are off with reduced motion, and the resting state is the finished drawing.
+
+Colours live as custom properties in `src/app/globals.css`, defined once. The accessibility panel uses `#17583c` as its accent.
 
 ---
 
 ## ♿ Accessibility
 
-- WCAG 2.2 AA checked with axe on every page, in both themes, on a desktop and on a phone.
-- The pitch works with the keyboard alone: arrows move the cross, Enter marks the spot, 1 to 4 choose the event, X changes how it ended. The place of the cross and every new event are announced.
-- The list of events says in words what the pitch shows in signs, and the figures stand in tables.
-- Touch targets of 44 px and layouts from 320 px. A finger on the pitch still scrolls the page.
-- An accessibility panel changes text size, contrast, font and motion, and remembers the choice on the device.
+- One `<h1>` per page, no skipped heading levels.
+- Skip link as the first focusable element, `<main id="main-content">` as its target.
+- `:focus-visible` rings set per material: chalk on the grass, blue biro on paper and kraft.
+- Form errors bound with `aria-describedby` and `aria-invalid`; the message is text, never colour alone.
+- The submitted-state message is announced through `aria-live`.
+- `prefers-reduced-motion` honoured across every transition.
+
+An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
 ---
 
@@ -178,22 +160,28 @@ npm run serve      # preview the built output on :3000
 
 ```
 src/
-├── app/            routes of both languages, sitemap, robots, 404
-├── components/     desk, pitch, report, texts, layout and controls
-├── content/        interface texts, guides, sources
-├── fonts/          self-hosted woff2 subsets and their licence
-├── lib/            rules without React
-└── styles/         tokens, controls, layout, texts, print
-scripts/            fonts, pictures and the browser check
-tests/              unit tests and the check of the built pages
-docs/seo.md         phrases, titles and descriptions
+├── app/
+│   ├── (en)/             English route with its metadata and JSON-LD
+│   ├── (pl)/             Polish route with its metadata and JSON-LD
+│   ├── fonts/            self-hosted woff2 subsets and their licence
+│   ├── fonts.ts          font declarations
+│   ├── csp.ts            Content Security Policy
+│   ├── global-not-found.tsx
+│   └── globals.css       design tokens and materials
+└── components/
+    ├── tresc.ts          all copy in both languages
+    ├── StronaGlowna.tsx  every section of the page
+    ├── Drawings.tsx      inline SVG line drawings
+    ├── SiteHeader.tsx    index tabs and the phone menu
+    ├── SiteFooter.tsx
+    └── FormularzKontaktu.tsx
 ```
 
 ---
 
 ## 📄 License
 
-MIT, see [LICENSE](LICENSE). Besley and Libre Franklin are under the SIL Open Font License, see `src/fonts/OFL.txt`.
+MIT — see [LICENSE](LICENSE).
 
 ---
 

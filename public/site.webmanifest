@@ -2,13 +2,13 @@
   "id": "/",
   "name": "EzScout",
   "short_name": "EzScout",
-  "description": "Record a football match on a pitch and turn it into a scouting report.",
+  "description": "Scouting reports and match analysis for clubs, agents and coaching staff.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#6d1231",
-  "theme_color": "#6d1231",
+  "background_color": "#0b2318",
+  "theme_color": "#0b2318",
   "icons": [
     {
       "src": "/icon-192.png",

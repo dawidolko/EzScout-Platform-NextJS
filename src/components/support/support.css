@@ -1,44 +1,86 @@
-/* Support links in the footer, the header and the phone menu, in the colours of the site. */
-.sk-support {
-  --sk-fg: #ffffff;
-  --sk-muted: #f0cbd7;
-  --sk-bg: transparent;
-  --sk-bg-hover: #6d1231;
-  --sk-border: #b56a83;
-  --sk-accent: #ffffff;
-  --sk-focus: #ffffff;
-  --sk-radius: 3px;
-}
+/*
+ * Support block under the routing slip, the masthead support button next to
+ * the language switch and its drawer section, in the scouting-file look:
+ * chalk on grass in the footer and header, sage paper in the panel.
+ */
+.sk-support,
 .nsup,
 .nsup-menu {
-  --nsup-fg: var(--ink);
-  --nsup-muted: var(--soft);
-  --nsup-bg: var(--surface);
-  --nsup-hover: var(--tint);
-  --nsup-border: var(--line);
-  --nsup-accent: var(--accent);
-  --nsup-focus: var(--link);
-  --nsup-radius: 4px;
+  --sk-fg: var(--color-chalk);
+  --sk-muted: var(--color-chalk-soft);
+  --sk-bg: var(--color-pitch-950);
+  --sk-bg-hover: var(--color-pitch-850);
+  --sk-border: var(--color-chalk-soft);
+  --sk-accent: var(--color-kraft);
+  --sk-focus: var(--color-chalk);
+  --sk-radius: 0;
+  --nsup-fg: var(--color-ink);
+  --nsup-muted: var(--color-ink-soft);
+  --nsup-bg: var(--color-paper-light);
+  --nsup-hover: var(--color-paper);
+  --nsup-border: var(--color-ink);
+  --nsup-accent: var(--color-stamp);
+  --nsup-focus: var(--color-biro);
+  --nsup-radius: 6px;
+  --nsup-pill-radius: 0;
 }
-.header .nsup .nsup__btn {
-  width: 40px;
-  padding: 0;
-  justify-content: center;
-  border-color: transparent;
-  border-radius: 8px;
+
+.foot-support {
+  padding: 1.25rem 0 0.25rem;
 }
-.header .nsup .nsup__btn svg {
-  width: 18px;
-  height: 18px;
-  color: #e0225f;
+
+.foot-support .sk-support__lead {
+  font-family: var(--font-type);
 }
-.header .nsup .nsup__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+
+.masthead-tools .nsup {
+  display: none;
 }
+
+.masthead-tools .nsup .nsup__btn {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--color-chalk-soft);
+  background: transparent;
+  color: var(--color-chalk);
+  font-family: var(--font-type);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  --focus: var(--color-chalk);
+}
+
+.masthead-tools .nsup .nsup__btn:hover,
+.masthead-tools .nsup .nsup__btn[aria-expanded='true'] {
+  background: var(--color-chalk);
+  color: var(--color-pitch-950);
+}
+
+.masthead-tools .nsup .nsup__btn:focus-visible {
+  outline: 2px solid var(--color-chalk);
+  outline-offset: 2px;
+}
+
+@media (min-width: 60rem) {
+  .masthead-tools .nsup {
+    display: block;
+  }
+}
+
+.drawer .nsup-menu {
+  --nsup-fg: var(--color-ink);
+  --nsup-muted: var(--color-ink);
+  --nsup-bg: var(--color-kraft);
+  --nsup-hover: var(--color-kraft-pale);
+  --nsup-border: var(--color-ink-soft);
+  padding-block: 0.75rem 1rem;
+  border-top: 1px dashed var(--color-ink-soft);
+}
+
+.drawer .nsup-menu a {
+  border-bottom: 1px solid var(--color-ink-soft);
+  font-family: var(--font-type);
+}
+
 
 .sk-support {
   display: flex;
@@ -88,10 +130,7 @@
   white-space: nowrap;
   box-shadow: none;
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .sk-support .sk-btn:hover {
@@ -189,9 +228,7 @@ html[data-pwa='ios'] .sk-support .sk-install {
   text-transform: none;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .nsup .nsup__btn:hover,
@@ -352,5 +389,15 @@ html[data-pwa='ios'] .sk-support .sk-install {
 @media (prefers-reduced-motion: reduce) {
   .nsup .nsup__btn {
     transition: none;
+  }
+}
+
+/*
+ * Until the footer has side margins its base line clears the floating support
+ * and accessibility buttons in the bottom-left corner.
+ */
+@media (max-width: 1439px) {
+  .foot .foot-arc {
+    margin-top: 2rem;
   }
 }
