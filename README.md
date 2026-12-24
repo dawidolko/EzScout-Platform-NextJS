@@ -4,7 +4,7 @@
 
 # EzScout
 
-> ⚽ **A report that says whether he is worth buying** — scouting reports and match analysis written by an analyst who watched the match, not generated from a stats feed
+> **A report that says whether he is worth buying** — scouting reports and match analysis written by an analyst who watched the match, not generated from a stats feed
 
 **EzScout** is a product site for a football scouting service: packages, process, results and an enquiry form. The premise is deliberately narrow — data collected by hand, minute by minute, and conclusions written by the person who did the watching. Every section on the page exists to support that one claim.
 
@@ -18,23 +18,19 @@ There is no backend and no database. The whole site is prerendered to files and 
 ![WCAG](https://img.shields.io/badge/WCAG%202.2-AA-16A34A?logo=accessibleicon&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://ezscout.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://ezscout.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
+## Features
 
-## 🎯 Key Features
+- **Four packages**: from a single-match screening to a monthly retainer, each with a stated number of matches watched and a stated delivery time.
+- **The hero is a match**: a full-width photograph of play in front of goal, with three numbered notes on what an analyst writes down while watching it.
+- **A sample report on the page**: ratings, a map of where duels are won and the written conclusion, so the visitor sees what is being bought before reading the offer.
+- **Packages in rows**: one row per package, with matches watched and delivery time stated in each.
+- **Honest results section**: the copy commits to publishing the misses alongside the hits, because a scouting service without misses is not credible.
+- **CSS-only FAQ**: `<details>` and `<summary>`, no JavaScript, works with the script disabled.
+- **Form that admits what it is**: validation runs in the browser and says plainly that nothing is sent. A demo that pretends to mail is worse than one that does not.
 
-- **Four packages** — from a single-match screening to a monthly retainer, each with a stated number of matches watched and a stated delivery time.
-- **The hero is a match** — a full-width photograph of play in front of goal, with three numbered notes on what an analyst writes down while watching it.
-- **A sample report on the page** — ratings, a map of where duels are won and the written conclusion, so the visitor sees what is being bought before reading the offer.
-- **Packages in rows** — one row per package, with matches watched and delivery time stated in each.
-- **Honest results section** — the copy commits to publishing the misses alongside the hits, because a scouting service without misses is not credible.
-- **CSS-only FAQ** — `<details>` and `<summary>`, no JavaScript, works with the script disabled.
-- **Form that admits what it is** — validation runs in the browser and says plainly that nothing is sent. A demo that pretends to mail is worse than one that does not.
-
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 <p align="center">
   <img src="docs/readme/desktop.webp" alt="EzScout on a desktop screen" width="74%">
@@ -49,9 +45,7 @@ There is no backend and no database. The whole site is prerendered to files and 
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | ![The three steps of an order on a green surface](docs/screenshots/jak-dzialamy.webp) | ![The frequently asked questions as a list that opens](docs/screenshots/faq.webp) |
 
----
-
-## 🧩 Application Layer
+## Application Layer
 
 | Layer            | Responsibility                                                                              |
 | ---------------- | ------------------------------------------------------------------------------------------- |
@@ -61,17 +55,13 @@ There is no backend and no database. The whole site is prerendered to files and 
 | `src/components/Drawings.tsx` | The inline SVG drawings: the duel map of the sample report and the marks over the match photograph. |
 | `src/app/globals.css`    | Design tokens and every surface on the page. Components use named classes and read tokens from here. |
 
----
-
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="EzScout: a short scroll through the live site" width="80%">
 </p>
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
@@ -89,9 +79,7 @@ There is no backend and no database. The whole site is prerendered to files and 
 | GitHub Actions | Typecheck, build and export verification         |
 | GitHub Pages   | Static hosting behind a custom domain            |
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -119,9 +107,7 @@ npm run verify     # typecheck + production build
 npm run serve      # serve the exported site from out/
 ```
 
----
-
-## 🎨 Design
+## Design
 
 White paper, deep pitch green and one red that only ever means "order". The photographs carry the page; the interface stays quiet around them.
 
@@ -141,9 +127,7 @@ White paper, deep pitch green and one red that only ever means "order". The phot
 
 Colours live as custom properties in `src/app/globals.css`, defined once.
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 - One `<h1>` per page, no skipped heading levels.
 - Skip link as the first focusable element, `<main id="main-content">` as its target.
@@ -154,9 +138,7 @@ Colours live as custom properties in `src/app/globals.css`, defined once.
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -177,16 +159,16 @@ src/
     └── FormularzKontaktu.tsx
 ```
 
----
+## Support
 
-## 📄 License
+If EzScout was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-MIT — see [LICENSE](LICENSE).
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
