@@ -12,8 +12,8 @@ const OG_ALT = 'EzScout: raporty skautingowe i analiza meczów';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ezscout.dawidolko.pl'),
-  title: { default: 'EzScout — raporty skautingowe i analizy meczowe', template: '%s — EzScout' },
-  description: 'Raporty skautingowe i analizy meczowe dla klubow, agentow i sztabow. Dane zbierane recznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
+  title: { default: 'Raporty skautingowe i analizy meczowe | EzScout', template: '%s | EzScout' },
+  description: 'Raporty skautingowe i analizy meczowe dla klubów, agentów i sztabów. Dane zbierane ręcznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
   keywords: ['skauting pilkarski', 'raport skautingowy', 'analiza meczu', 'analiza zawodnika', 'dane pilkarskie'],
   authors: [{ name: 'Dawid Olko', url: 'https://dawidolko.pl' }],
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }] },
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     alternateLocale: 'en_GB',
     url: 'https://ezscout.dawidolko.pl/pl/',
     siteName: 'EzScout',
-    title: 'EzScout — raporty skautingowe i analizy meczowe',
-    description: 'Raporty skautingowe i analizy meczowe dla klubow, agentow i sztabow. Dane zbierane recznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
+    title: 'Raporty skautingowe i analizy meczowe | EzScout',
+    description: 'Raporty skautingowe i analizy meczowe dla klubów, agentów i sztabów. Dane zbierane ręcznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
     images: [{ url: 'https://ezscout.dawidolko.pl/og-image.png', width: 1200, height: 630, alt: OG_ALT }],
   },
-  twitter: { card: 'summary_large_image', title: 'EzScout — raporty skautingowe i analizy meczowe', description: 'Raporty skautingowe i analizy meczowe dla klubow, agentow i sztabow. Dane zbierane recznie, wnioski pisane przez analityka, dostawa w 48 godzin.', images: ['https://ezscout.dawidolko.pl/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: 'Raporty skautingowe i analizy meczowe | EzScout', description: 'Raporty skautingowe i analizy meczowe dla klubów, agentów i sztabów. Dane zbierane ręcznie, wnioski pisane przez analityka, dostawa w 48 godzin.', images: ['https://ezscout.dawidolko.pl/og-image.png'] },
   alternates: {
     canonical: 'https://ezscout.dawidolko.pl/pl/',
     languages: {
@@ -47,7 +47,7 @@ const daneStrukturalne = {
       '@type': 'WebSite',
       name: 'EzScout',
       url: 'https://ezscout.dawidolko.pl/pl/',
-      description: 'Raporty skautingowe i analizy meczowe dla klubow, agentow i sztabow. Dane zbierane recznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
+      description: 'Raporty skautingowe i analizy meczowe dla klubów, agentów i sztabów. Dane zbierane ręcznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
       inLanguage: 'pl',
       author: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
     },
@@ -55,7 +55,7 @@ const daneStrukturalne = {
       '@type': 'Service',
       name: 'Football scouting and match analysis',
       url: 'https://ezscout.dawidolko.pl/pl/',
-      description: 'Raporty skautingowe i analizy meczowe dla klubow, agentow i sztabow. Dane zbierane recznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
+      description: 'Raporty skautingowe i analizy meczowe dla klubów, agentów i sztabów. Dane zbierane ręcznie, wnioski pisane przez analityka, dostawa w 48 godzin.',
       serviceType: 'Football scouting and match analysis',
       areaServed: 'PL',
       provider: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },

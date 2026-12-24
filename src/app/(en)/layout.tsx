@@ -12,7 +12,7 @@ const OG_ALT = 'EzScout: football scouting reports and match analysis';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ezscout.dawidolko.pl'),
-  title: { default: 'EzScout — scouting reports and match analysis', template: '%s — EzScout' },
+  title: { default: 'Scouting reports and match analysis | EzScout', template: '%s | EzScout' },
   description: 'Scouting reports and match analysis for clubs, agents and coaching staff. Data collected by hand, conclusions written by an analyst, delivered in 48 hours.',
   keywords: ['football scouting', 'scouting report', 'match analysis', 'player analysis', 'opposition analysis'],
   authors: [{ name: 'Dawid Olko', url: 'https://dawidolko.pl' }],
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     alternateLocale: 'pl_PL',
     url: 'https://ezscout.dawidolko.pl/',
     siteName: 'EzScout',
-    title: 'EzScout — scouting reports and match analysis',
+    title: 'Scouting reports and match analysis | EzScout',
     description: 'Scouting reports and match analysis for clubs, agents and coaching staff. Data collected by hand, conclusions written by an analyst, delivered in 48 hours.',
     images: [{ url: 'https://ezscout.dawidolko.pl/og-image.png', width: 1200, height: 630, alt: OG_ALT }],
   },
-  twitter: { card: 'summary_large_image', title: 'EzScout — scouting reports and match analysis', description: 'Scouting reports and match analysis for clubs, agents and coaching staff. Data collected by hand, conclusions written by an analyst, delivered in 48 hours.', images: ['https://ezscout.dawidolko.pl/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: 'Scouting reports and match analysis | EzScout', description: 'Scouting reports and match analysis for clubs, agents and coaching staff. Data collected by hand, conclusions written by an analyst, delivered in 48 hours.', images: ['https://ezscout.dawidolko.pl/og-image.png'] },
   alternates: {
     canonical: 'https://ezscout.dawidolko.pl/',
     languages: {

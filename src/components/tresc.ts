@@ -82,7 +82,7 @@ const EN: Tresc = {
     opis:
       'We collect match data by hand, minute by minute, and the conclusions are written by the ' +
       'analyst who watched the game. You get a PDF with a rating, a tactical profile and a plain ' +
-      'recommendation — within 48 hours.',
+      'recommendation within 48 hours.',
     ctaGlowne: 'See the packages',
     ctaDrugie: 'How we work',
     kartaNadtytul: 'Player report',
@@ -90,12 +90,12 @@ const EN: Tresc = {
     kartaZnacznik: 'RECOMMENDED',
     kartaOceny: [['Aerial duels', 86], ['Progression on the ball', 71], ['Positioning off the ball', 64], ['One-v-one defending', 78]],
     kartaWniosek:
-      'Dominant in the air and reads crosses well. Loses his shape against a high press — ready ' +
+      'Dominant in the air and reads crosses well. Loses his shape against a high press; ready ' +
       'now for a side defending deep, needs a season for one pressing high.',
   },
   oferta: {
     tytul: 'Packages',
-    opis: 'Each package states a number of matches watched and a delivery format. No subscription — you pay for the report you order.',
+    opis: 'Each package states a number of matches watched and a delivery format. No subscription: you pay for the report you order.',
     wyrozniony: 'Most popular',
     zamow: 'Order',
     zamowSr: 'the {n} package',
@@ -105,7 +105,7 @@ const EN: Tresc = {
       punkty: ['1 match watched', 'Rating across 6 categories', 'PDF, 1 page', 'Delivered in 48 h'] },
     { nazwa: 'Report', cena: '£170', opis: 'A full player profile from three matches in the last two months.',
       punkty: ['3 matches watched', 'Tactical profile and position map', 'Comparison against the league', 'PDF, 8–10 pages', 'Delivered in 5 days'], wyrozniony: true },
-    { nazwa: 'Matchday', cena: '£410', opis: 'Opposition analysis before a specific fixture — patterns, set pieces, weak points.',
+    { nazwa: 'Matchday', cena: '£410', opis: 'Opposition analysis before a specific fixture: patterns, set pieces, weak points.',
       punkty: ['5 opposition matches', 'Build-up and press-resistance patterns', 'Set pieces', 'Recorded walkthrough (25 min)', 'Delivered in 7 days'] },
     { nazwa: 'Club', cena: 'from £520', opis: 'An ongoing arrangement: a watchlist of players and a monthly report.',
       punkty: ['Up to 10 players tracked', 'Monthly report', 'Phone consultations', 'Archive of previous ratings'] },
@@ -122,7 +122,7 @@ const EN: Tresc = {
   skutecznosc: {
     tytul: 'Results',
     akapit1: 'A report is worth whatever decision it enables. So after every transfer we worked on, we go back to the player a season later and check whether the rating held up.',
-    akapit2: 'We also publish the cases we got wrong, together with the reason. Scouting without misses does not exist; scouting that learns from them does.',
+    akapit2: 'We also publish the cases we got wrong, together with the reason. Scouting without misses does not exist; scouting that learns from them does. The figures here are sample data of a portfolio project.',
   },
   liczby: [
     { etykieta: 'Reports', wartosc: '340+', opis: 'Delivered since 2023 to clubs and agents.' },
@@ -149,19 +149,19 @@ const EN: Tresc = {
     podpowiedz: 'Name, club, position and the date you need the report by.',
     wyslij: 'Send enquiry',
     bledy: {
-      imie: 'Enter a name — at least two characters.',
+      imie: 'Enter a name, at least two characters.',
       email: 'Enter a valid email address.',
       wiadomosc: 'Describe the job in at least 20 characters.',
     },
-    sukces: 'Thank you — the form passed validation. This is a demonstration build, so nothing is actually sent.',
+    sukces: 'Thank you, the form passed validation. This is a demonstration build, so nothing is actually sent.',
   },
   stopka: {
-    opis: 'Scouting reports and match analysis. Data collected by hand, conclusions written by an analyst — not by a generator.',
+    opis: 'Scouting reports and match analysis. Data collected by hand, conclusions written by an analyst, not by a generator.',
     serwis: 'Site',
     kontakt: 'Contact',
     godziny: 'Monday to Friday, 9:00 – 17:00',
     miasto: 'Rzeszów, Poland',
-    prawa: 'EzScout. Portfolio project — demonstration site.',
+    prawa: 'EzScout. Portfolio project, demonstration site.',
     autor: 'Built by',
   },
   dossier: {
@@ -190,7 +190,7 @@ const PL: Tresc = {
     tytul2: 'czy warto go kupić',
     opis:
       'Zbieramy dane z meczów ręcznie, minuta po minucie, a wnioski pisze analityk, który ten mecz ' +
-      'obejrzał. Dostajesz PDF z oceną zawodnika, profilem taktycznym i konkretną rekomendacją — ' +
+      'obejrzał. Dostajesz PDF z oceną zawodnika, profilem taktycznym i konkretną rekomendacją ' +
       'w 48 godzin.',
     ctaGlowne: 'Zobacz pakiety',
     ctaDrugie: 'Jak pracujemy',
@@ -199,12 +199,12 @@ const PL: Tresc = {
     kartaZnacznik: 'REKOMENDACJA',
     kartaOceny: [['Gra w powietrzu', 86], ['Wyprowadzenie piłki', 71], ['Ustawienie bez piłki', 64], ['Pojedynki 1v1', 78]],
     kartaWniosek:
-      'Dominuje w powietrzu i czyta dośrodkowania. Przy wysokim pressingu gubi ustawienie — do ' +
+      'Dominuje w powietrzu i czyta dośrodkowania. Przy wysokim pressingu gubi ustawienie; do ' +
       'zespołu grającego niską linią gotowy od razu, do gry wysoko potrzebuje sezonu.',
   },
   oferta: {
     tytul: 'Pakiety',
-    opis: 'Każdy pakiet to konkretna liczba obejrzanych meczów i konkretny format dostawy. Bez abonamentu — płacisz za raport, który zamawiasz.',
+    opis: 'Każdy pakiet to konkretna liczba obejrzanych meczów i konkretny format dostawy. Bez abonamentu: płacisz za raport, który zamawiasz.',
     wyrozniony: 'Najczęściej wybierany',
     zamow: 'Zamów',
     zamowSr: 'pakiet {n}',
@@ -214,7 +214,7 @@ const PL: Tresc = {
       punkty: ['1 obejrzany mecz', 'Ocena w 6 kategoriach', 'PDF, 1 strona', 'Dostawa 48 h'] },
     { nazwa: 'Raport', cena: '790 zł', opis: 'Pełny profil zawodnika na podstawie trzech meczów z ostatnich dwóch miesięcy.',
       punkty: ['3 obejrzane mecze', 'Profil taktyczny i mapa pozycji', 'Porównanie do ligi', 'PDF, 8–10 stron', 'Dostawa 5 dni'], wyrozniony: true },
-    { nazwa: 'Sztab', cena: '1 900 zł', opis: 'Analiza przeciwnika przed konkretnym meczem — schematy, stałe fragmenty, słabe punkty.',
+    { nazwa: 'Sztab', cena: '1 900 zł', opis: 'Analiza przeciwnika przed konkretnym meczem: schematy, stałe fragmenty, słabe punkty.',
       punkty: ['5 meczów przeciwnika', 'Schematy wyjścia z pressingu', 'Stałe fragmenty gry', 'Nagranie omówienia (25 min)', 'Dostawa 7 dni'] },
     { nazwa: 'Klub', cena: 'od 2 400 zł', opis: 'Stała współpraca: lista obserwowanych zawodników i raport miesięczny.',
       punkty: ['Do 10 zawodników w obserwacji', 'Raport miesięczny', 'Konsultacje telefoniczne', 'Archiwum poprzednich ocen'] },
@@ -231,7 +231,7 @@ const PL: Tresc = {
   skutecznosc: {
     tytul: 'Skuteczność',
     akapit1: 'Raport jest wart tyle, ile decyzja, którą pozwala podjąć. Dlatego po każdym transferze, przy którym pracowaliśmy, wracamy do zawodnika po sezonie i sprawdzamy, czy ocena się obroniła.',
-    akapit2: 'Publikujemy też przypadki, w których się pomyliliśmy — razem z powodem. Skauting bez pomyłek nie istnieje; istnieje skauting, który się z nich uczy.',
+    akapit2: 'Publikujemy też przypadki, w których się pomyliliśmy, razem z powodem. Skauting bez pomyłek nie istnieje; istnieje skauting, który się z nich uczy. Liczby obok to dane przykładowe projektu portfolio.',
   },
   liczby: [
     { etykieta: 'Raportów', wartosc: '340+', opis: 'Wydanych od 2023 roku dla klubów i agentów.' },
@@ -258,19 +258,19 @@ const PL: Tresc = {
     podpowiedz: 'Nazwisko, klub, pozycja i termin, na kiedy potrzebujesz raportu.',
     wyslij: 'Wyślij zapytanie',
     bledy: {
-      imie: 'Podaj imię — co najmniej dwa znaki.',
+      imie: 'Podaj imię, co najmniej dwa znaki.',
       email: 'Podaj poprawny adres e-mail.',
       wiadomosc: 'Opisz zlecenie w co najmniej 20 znakach.',
     },
-    sukces: 'Dziękujemy — formularz przeszedł walidację. To wersja demonstracyjna, więc wiadomość nie jest nigdzie wysyłana.',
+    sukces: 'Dziękujemy, formularz przeszedł walidację. To wersja demonstracyjna, więc wiadomość nie jest nigdzie wysyłana.',
   },
   stopka: {
-    opis: 'Raporty skautingowe i analizy meczowe. Dane zbierane ręcznie, wnioski pisane przez analityka — nie przez generator.',
+    opis: 'Raporty skautingowe i analizy meczowe. Dane zbierane ręcznie, wnioski pisane przez analityka, nie przez generator.',
     serwis: 'Serwis',
     kontakt: 'Kontakt',
     godziny: 'Poniedziałek – piątek, 9:00 – 17:00',
     miasto: 'Rzeszów, Polska',
-    prawa: 'EzScout. Projekt portfolio — serwis demonstracyjny.',
+    prawa: 'EzScout. Projekt portfolio, serwis demonstracyjny.',
     autor: 'Autor:',
   },
   dossier: {
