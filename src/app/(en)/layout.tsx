@@ -8,7 +8,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 
 const t = TRESC['en'];
 
-const OG_ALT = 'EzScout: football scouting reports and match analysis';
+const OG_ALT = 'The home page of EzScout: A report that says whether he is worth buying, above a match with three numbered moments';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ezscout.dawidolko.pl'),

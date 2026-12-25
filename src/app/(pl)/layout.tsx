@@ -8,7 +8,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 
 const t = TRESC['pl'];
 
-const OG_ALT = 'EzScout: raporty skautingowe i analiza meczów';
+const OG_ALT = 'Strona główna EzScout po angielsku: hasło o raporcie skautingowym nad zdjęciem meczu z trzema ponumerowanymi chwilami';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ezscout.dawidolko.pl'),
