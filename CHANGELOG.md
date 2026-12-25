@@ -4,6 +4,14 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+## 2.1.0 (2026-12-25)
+
+The page opens with a real match and shows what a report looks like.
+
+- The first screen shows a photograph of a real match.
+- A sample scouting report can be read on the page.
+- Sample results are marked as made up, titles and texts are tidied.
+
 ## 2.0.1 (2026-12-24)
 
 This release describes EzScout as it is published now.
