@@ -1,6 +1,6 @@
 {
   "name": "ezscout",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "description": "Scouting reports and match analysis for football clubs and agents.",
   "scripts": {
