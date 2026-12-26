@@ -1,11 +1,10 @@
-@import 'tailwindcss';
+/* EzScout design system: a match seen from the stand and a report anybody can read. White paper, the deep green
+   of the pitch on whole surfaces and one red for what can be ordered. Besley sets headings and names, Public
+   Sans sets everything that is read or compared.
+   .hero-head: First screen: the words, then the match from the stand.
+   .packs: Packages: one row each, so the terms can be compared down the column. */
 
-/*
- * EzScout design system: a match seen from the stand and a report anybody can
- * read. White paper, the deep green of the pitch on whole surfaces and one red
- * for what can be ordered. Besley sets headings and names, Public Sans sets
- * everything that is read or compared.
- */
+@import 'tailwindcss';
 
 @theme {
   --color-pitch-950: #0b2318;
@@ -111,7 +110,6 @@
   .btn--line:hover { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
   .btn--small { min-height: 2.75rem; padding: 0.45rem 1.15rem; }
 
-  /* Header */
   .masthead {
     position: sticky;
     top: 0;
@@ -182,7 +180,6 @@
     text-decoration: none;
   }
 
-  /* First screen: the words, then the match from the stand. */
   .hero-head { display: grid; gap: 1.25rem; padding-block: clamp(1.75rem, 3.4vw, 3.25rem) clamp(1.75rem, 3vw, 2.75rem); }
   .hero-words p { max-width: 38rem; font-size: 1.125rem; color: var(--color-ink-soft); }
   .hero-ways { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
@@ -228,7 +225,6 @@
   .sect-head { display: grid; gap: 0.9rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
   .sect-head p, .sample-side > p, .steps-row > div > p, .record-text p, .order-words > p { max-width: 38rem; font-size: 1.0938rem; color: var(--color-ink-soft); }
 
-  /* The sample report */
   .sample { background: var(--color-paper); margin-top: clamp(1.5rem, 3vw, 2.75rem); }
   .sample-row { display: grid; gap: 1.75rem; }
   .sample-side > * + * { margin-top: 1rem; }
@@ -268,7 +264,6 @@
   .pitch-duel { fill: #fff; }
   .pitch-player { fill: #ffd23f; stroke: var(--color-pitch-950); stroke-width: 1.6; }
 
-  /* Packages: one row each, so the terms can be compared down the column. */
   .packs { border-top: 2px solid var(--color-ink); }
   .pack { display: grid; gap: 0.9rem; padding-block: 1.6rem; border-bottom: 1px solid var(--color-rule); }
   .pack h3 { font-size: 1.6rem; }
@@ -293,7 +288,6 @@
   .pack--marked .pack-text { color: var(--color-chalk-soft); }
   .pack--marked .pack-list li::before { border-color: #ffd23f; }
 
-  /* Steps */
   .steps-row, .record-row, .faq-row { display: grid; gap: 1.75rem; }
   .steps-row > div > p { margin-top: 1rem; color: var(--color-chalk-soft); }
   .steps { counter-reset: step; }
@@ -302,7 +296,6 @@
   .steps h3 { font-size: 1.5rem; }
   .steps p { margin-top: 0.45rem; max-width: 40rem; color: var(--color-chalk-soft); }
 
-  /* Record */
   .record-text p { margin-top: 1rem; }
   .record { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem clamp(1.25rem, 3vw, 3rem); }
   .record > div { display: flex; flex-direction: column; padding-top: 0.9rem; border-top: 2px solid var(--color-ink); }
@@ -310,7 +303,6 @@
   .record dd { order: 2; color: var(--color-ink-soft); font-size: 1rem; line-height: 1.45; }
   .record .record-value { order: 0; color: var(--color-ink); font-family: var(--font-serif); font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.6rem); font-weight: 700; line-height: 1.05; }
 
-  /* Questions */
   .faq details { border-top: 1px solid var(--color-edge); }
   .faq details:last-child { border-bottom: 1px solid var(--color-edge); }
   .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding-block: 0.8rem; font-size: 1.125rem; font-weight: 650; line-height: 1.35; cursor: pointer; list-style: none; }
@@ -329,7 +321,6 @@
   .faq summary:hover { color: var(--color-stamp); }
   .faq details > p { max-width: 44rem; padding-bottom: 1.35rem; color: var(--color-ink-soft); }
 
-  /* The order form beside the goalkeeper */
   .order { display: grid; }
   .order > img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 42% 50%; }
   .order-words { padding: clamp(2.25rem, 5vw, 5rem) var(--side); }
@@ -356,7 +347,6 @@
   .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
   .form-status { flex: 1 1 16rem; font-weight: 600; }
 
-  /* Footer */
   .foot { padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem; background: var(--color-pitch-950); color: var(--color-chalk); --focus: #fff; }
   .foot-row { display: grid; gap: 1.75rem; }
   .foot-brand p + p { margin-top: 0.6rem; max-width: 28rem; color: var(--color-chalk-soft); }

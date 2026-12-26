@@ -1,15 +1,11 @@
+/* One page serves both languages. `/` and `/pl/` differ only in the `t` object, so a layout change always
+   reaches both versions. The page starts where a scout starts: a match seen from the stand, with three things
+   worth writing down. The sample report, the packages, the steps, the record, the questions and the order
+   form follow.
+   The numbers carry the order of the steps, so this stays an ordered list. */
 import type { Tresc } from './tresc';
 import { FormularzKontaktu } from './FormularzKontaktu';
 import { MatchMarks, PositionMap } from './Drawings';
-
-/*
- * One page serves both languages. `/` and `/pl/` differ only in the `t` object,
- * so a layout change always reaches both versions.
- *
- * The page starts where a scout starts: a match seen from the stand, with three
- * things worth writing down. The sample report, the packages, the steps, the
- * record, the questions and the order form follow.
- */
 
 export function StronaGlowna({ t }: { t: Tresc }) {
   return (
@@ -140,7 +136,6 @@ export function StronaGlowna({ t }: { t: Tresc }) {
             <h2 id="jak-h">{t.jak.tytul}</h2>
             <p>{t.jak.opis}</p>
           </div>
-          {/* The numbers carry the order of the steps, so this stays an ordered list. */}
           <ol className="steps">
             {t.jak.kroki.map((k) => (
               <li key={k.tytul}>

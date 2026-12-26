@@ -1,6 +1,8 @@
 /*
  * Support block in the footer, the support button next to the language switch
  * and its section in the phone menu.
+ * @media (max-width: 1439px): Until the footer has side margins its base line clears the floating support and
+ * accessibility buttons in the bottom-left corner.
  */
 .sk-support,
 .nsup,
@@ -390,10 +392,6 @@ html[data-pwa='ios'] .sk-support .sk-install {
   }
 }
 
-/*
- * Until the footer has side margins its base line clears the floating support
- * and accessibility buttons in the bottom-left corner.
- */
 @media (max-width: 1439px) {
   .foot .foot-arc {
     margin-top: 2rem;

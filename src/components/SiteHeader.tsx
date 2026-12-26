@@ -1,3 +1,9 @@
+/* The site header with the navigation, the phone menu and the language link.
+   Escape closes the phone menu. Without it the only way out is the button, which leaves a keyboard user with
+   no way to step back.
+   The link of the section in view is marked.
+   languageLink: The language switch is a plain link, so it works without JavaScript and is indexed
+   separately. */
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -8,10 +14,6 @@ export function SiteHeader({ t }: { t: Tresc }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('');
 
-  /*
-   * Escape closes the phone menu. Without it the only way out is the button,
-   * which leaves a keyboard user with no way to step back.
-   */
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -21,7 +23,6 @@ export function SiteHeader({ t }: { t: Tresc }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  /* The link of the section in view is marked. */
   useEffect(() => {
     const sections = ['oferta', 'jak-dzialamy', 'skutecznosc', 'faq', 'kontakt'].flatMap((id) => {
       const el = document.getElementById(id);
@@ -47,7 +48,6 @@ export function SiteHeader({ t }: { t: Tresc }) {
     { href: '#faq', label: t.nav.faq },
   ];
 
-  /* The language switch is a plain link, so it works without JavaScript and is indexed separately. */
   const languageLink = (
     <a
       href={t.jezyk.drugiHref}

@@ -1,10 +1,7 @@
+/* Self-hosted woff2 subsets with Polish coverage, so the build needs no network and the site makes no external
+   request: a slab serif for headings and names, a sans for everything that is read or compared. */
 import localFont from 'next/font/local';
 
-/*
- * Self-hosted woff2 subsets with Polish coverage, so the build needs no network
- * and the site makes no external request: a slab serif for headings and names,
- * a sans for everything that is read or compared.
- */
 const serif = localFont({
   src: './fonts/besley-var-pl.woff2',
   weight: '400 800',

@@ -1,6 +1,7 @@
 /*
  * Inline drawings. They cost no request, inherit the page colours and stay
  * sharp at any width.
+ * MatchMarks: Marks over the match photograph, in the coordinates of its 1300 x 560 crop.
  */
 
 export function PositionMap({ label }: { label: string }) {
@@ -18,7 +19,6 @@ export function PositionMap({ label }: { label: string }) {
   );
 }
 
-/* Marks over the match photograph, in the coordinates of its 1300 x 560 crop. */
 export function MatchMarks() {
   return (
     <svg className="match-marks" viewBox="0 0 1300 560" aria-hidden="true" focusable="false">

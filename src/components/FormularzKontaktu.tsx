@@ -1,3 +1,8 @@
+/* The order form.
+   handleSubmit: Validation runs in the browser because the site is static and has nowhere to send data.
+   Messages are text tied to the field with aria-describedby, since a red line alone tells nothing to someone
+   who cannot see it.
+   The confirmation is announced to screen readers. */
 'use client';
 
 import { useState } from 'react';
@@ -9,11 +14,6 @@ export function FormularzKontaktu({ t }: { t: Tresc }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
-  /*
-   * Validation runs in the browser because the site is static and has nowhere
-   * to send data. Messages are text tied to the field with aria-describedby,
-   * since a red line alone tells nothing to someone who cannot see it.
-   */
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -98,7 +98,6 @@ export function FormularzKontaktu({ t }: { t: Tresc }) {
           {t.kontakt.wyslij}
         </button>
 
-        {/* The confirmation is announced to screen readers. */}
         <p aria-live="polite" className="form-status">
           {sent && <span>{t.kontakt.sukces}</span>}
         </p>
