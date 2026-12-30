@@ -1,7 +1,7 @@
 /*
  * Inline drawings. They cost no request, inherit the page colours and stay
  * sharp at any width.
- * MatchMarks: Marks over the match photograph, in the coordinates of its 1300 x 560 crop.
+ * RunArrow: The run over the match photograph, in the coordinates of its 1300 x 560 crop.
  */
 
 export function PositionMap({ label }: { label: string }) {
@@ -19,17 +19,27 @@ export function PositionMap({ label }: { label: string }) {
   );
 }
 
-export function MatchMarks() {
+export function RunArrow() {
   return (
-    <svg className="match-marks" viewBox="0 0 1300 560" aria-hidden="true" focusable="false">
+    <svg viewBox="440 308 196 124" aria-hidden="true" focusable="false">
       <path d="M446 424C520 392 566 356 628 318" className="match-run" />
       <path d="M612 318l18-2-7 17" className="match-run match-run--head" />
-      {[[697, 176], [592, 70], [866, 98]].map(([x, y], index) => (
-        <g key={x} className="match-pin" data-pin={index + 1}>
-          <circle cx={x} cy={y} r="19" />
-          <text x={x} y={y + 7}>{index + 1}</text>
-        </g>
-      ))}
+    </svg>
+  );
+}
+
+export function Chevron() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M14.5 5.5L8 12l6.5 6.5" />
+    </svg>
+  );
+}
+
+export function Cross() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
 }

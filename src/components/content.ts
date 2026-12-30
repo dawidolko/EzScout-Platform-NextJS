@@ -55,7 +55,12 @@ export type Content = {
     success: string;
   };
   footer: { text: string; site: string; contact: string; hours: string; city: string; rights: string; author: string };
-  match: { alt: string; caption: string; notes: { title: string; text: string }[] };
+  match: {
+    alt: string;
+    caption: string;
+    notes: { title: string; text?: string; see: string; why: string; report: string }[];
+    panel: { hint: string; pin: string; arrow: string; see: string; why: string; report: string; previous: string; next: string; count: string; close: string };
+  };
   sample: { title: string; text: string; conclusion: string; map: string; mapAlt: string; markingAlt: string };
   keeperAlt: string;
 };
@@ -159,10 +164,46 @@ const EN: Content = {
     alt: 'A friendly match seen from the stand: defenders in red and white stripes and forwards in yellow in front of the goal, the goalkeeper by the near post.',
     caption: 'Photo: a friendly in Algiers, 2018. U.S. Navy, public domain.',
     notes: [
-      { title: 'Marking', text: 'Number 3 stands between his man and the goal. We note how much room he leaves each time the ball goes wide.' },
-      { title: 'Run into the box', text: 'A forward and a defender set off together. We note who sees the ball first and who only follows the other.' },
-      { title: 'Goalkeeper', text: 'He covers the near post. We note where he stands when the cross comes in and when he decides to leave his line.' },
+      {
+        title: 'Marking',
+        text: 'Number 3 stands between his man and the goal. We note how much room he leaves each time the ball goes wide.',
+        see: 'Number 3 stands right beside number 19, on the side of the goal.',
+        why: 'Marked this closely, a forward has no time to turn. One step too late is enough for a shot.',
+        report: 'How much room the defender leaves and who wins the duel, with the minute. This is where the one-v-one rating comes from.',
+      },
+      {
+        title: 'Run into the box',
+        text: 'A forward and a defender set off together. We note who sees the ball first and who only follows the other.',
+        see: 'A defender in red and white runs a step ahead of a forward in yellow. The forward is looking up.',
+        why: 'Whoever judges the flight of the ball first gets to it first. The other can only chase.',
+        report: 'Who set off first and whether the defender kept his man in sight. It counts towards positioning off the ball.',
+      },
+      {
+        title: 'Goalkeeper',
+        text: 'He covers the near post. We note where he stands when the cross comes in and when he decides to leave his line.',
+        see: 'The goalkeeper is running close to the post, with his back to the stand.',
+        why: 'By one post he leaves the rest of the goal open, so it matters how soon he is back in the middle.',
+        report: 'Where he stands when the cross comes in, and whether he leaves his line or stays on it.',
+      },
+      {
+        title: 'Recovery run',
+        see: 'A player in red and white runs from deep towards the goal area. The arrow shows where he is heading.',
+        why: 'One more defender in front of goal closes the space for a rebound.',
+        report: 'When he starts to run, whether he gets there in time and whom he picks up. We log it with the minute.',
+      },
     ],
+    panel: {
+      hint: 'Pick a number or the arrow',
+      pin: '{n}: {title}, open the note',
+      arrow: 'Arrow: {title}, open the note',
+      see: 'What we see',
+      why: 'Why it matters',
+      report: 'What goes into the report',
+      previous: 'Previous note',
+      next: 'Next note',
+      count: '{n} of {total}',
+      close: 'Close the note',
+    },
   },
   sample: {
     title: 'What you get',
@@ -274,10 +315,46 @@ const PL: Content = {
     alt: 'Mecz towarzyski widziany z trybuny: obrońcy w biało-czerwonych pasach i napastnicy na żółto przed bramką, bramkarz przy bliższym słupku.',
     caption: 'Zdjęcie: mecz towarzyski w Algierze, 2018. U.S. Navy, domena publiczna.',
     notes: [
-      { title: 'Krycie', text: 'Numer 3 stoi między rywalem a bramką. Notujemy, ile zostawia mu miejsca za każdym razem, gdy piłka idzie do boku.' },
-      { title: 'Wejście w pole', text: 'Napastnik i obrońca ruszają razem. Notujemy, kto pierwszy widzi piłkę, a kto tylko biegnie za rywalem.' },
-      { title: 'Bramkarz', text: 'Pilnuje bliższego słupka. Notujemy, gdzie stoi przy dośrodkowaniu i kiedy decyduje się wyjść z linii.' },
+      {
+        title: 'Krycie',
+        text: 'Numer 3 stoi między rywalem a bramką. Notujemy, ile zostawia mu miejsca za każdym razem, gdy piłka idzie do boku.',
+        see: 'Numer 3 stoi tuż obok zawodnika z numerem 19, od strony bramki.',
+        why: 'Przy tak bliskim kryciu napastnik nie ma czasu się odwrócić. Krok spóźnienia wystarczy, żeby oddał strzał.',
+        report: 'Ile miejsca zostawia obrońca i kto wygrywa pojedynek, z zapisaną minutą. Stąd bierze się ocena pojedynków 1v1.',
+      },
+      {
+        title: 'Wejście w pole',
+        text: 'Napastnik i obrońca ruszają razem. Notujemy, kto pierwszy widzi piłkę, a kto tylko biegnie za rywalem.',
+        see: 'Obrońca w biało-czerwonej koszulce biegnie krok przed napastnikiem w żółtej. Napastnik patrzy w górę.',
+        why: 'Kto pierwszy oceni lot piłki, ten pierwszy do niej dojdzie. Drugi może już tylko gonić.',
+        report: 'Kto ruszył pierwszy i czy obrońca nie stracił rywala z oczu. To część oceny ustawienia bez piłki.',
+      },
+      {
+        title: 'Bramkarz',
+        text: 'Pilnuje bliższego słupka. Notujemy, gdzie stoi przy dośrodkowaniu i kiedy decyduje się wyjść z linii.',
+        see: 'Bramkarz biegnie tuż przy słupku, odwrócony plecami do trybuny.',
+        why: 'Stojąc przy jednym słupku, odsłania resztę bramki. Liczy się więc, jak szybko wróci na środek.',
+        report: 'Gdzie stoi w chwili dośrodkowania i czy wychodzi z linii, czy na niej zostaje.',
+      },
+      {
+        title: 'Powrót pod bramkę',
+        see: 'Zawodnik w biało-czerwonej koszulce biegnie z głębi w stronę pola bramkowego. Strzałka pokazuje, dokąd zmierza.',
+        why: 'Jeszcze jeden obrońca przed bramką zamyka miejsce na dobitkę.',
+        report: 'Kiedy zaczyna bieg, czy zdąży i kogo przejmuje. Zapisujemy to razem z minutą meczu.',
+      },
     ],
+    panel: {
+      hint: 'Wybierz numer albo strzałkę',
+      pin: '{n}: {title}, otwórz notatkę',
+      arrow: 'Strzałka: {title}, otwórz notatkę',
+      see: 'Co widać',
+      why: 'Dlaczego to ważne',
+      report: 'Co trafia do raportu',
+      previous: 'Poprzednia notatka',
+      next: 'Następna notatka',
+      count: '{n} z {total}',
+      close: 'Zamknij notatkę',
+    },
   },
   sample: {
     title: 'Co dostajesz',

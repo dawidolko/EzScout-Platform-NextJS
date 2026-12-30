@@ -2,8 +2,13 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 2.2.0 (2026-12-30)
 
+The points on the match photograph open.
+
+- Press 1, 2, 3 or the arrow and the photograph comes closer to that place. A note says what we see, why it matters and what goes into the report.
+- The next note is one press or one arrow key away, Escape closes it. On a phone the note lies under the photograph.
+- The titles of the three short notes under the photograph open the same notes.
 - The addresses of the sections are in English in both languages: `#packages`, `#how-we-work`, `#results` and `#contact`. Links with the old Polish names still open the right section.
 
 ## 2.1.1 (2026-12-26)

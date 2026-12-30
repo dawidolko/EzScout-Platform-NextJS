@@ -5,7 +5,8 @@
    The numbers carry the order of the steps, so this stays an ordered list. */
 import type { Content } from './content';
 import { ContactForm } from './ContactForm';
-import { MatchMarks, PositionMap } from './Drawings';
+import { MatchPhoto } from './MatchPhoto';
+import { PositionMap } from './Drawings';
 
 export function HomePage({ t }: { t: Content }) {
   return (
@@ -22,33 +23,7 @@ export function HomePage({ t }: { t: Content }) {
           </div>
         </div>
 
-        <figure className="match">
-          <div className="match-frame">
-            <div className="match-view">
-              <img
-                src="/img/match-1920.webp"
-                srcSet="/img/match-1280.webp 1280w, /img/match-1920.webp 1920w, /img/match-2880.webp 2880w"
-                sizes="(max-width: 47.99rem) 215vw, 100vw"
-                width="1920"
-                height="827"
-                alt={t.match.alt}
-                fetchPriority="high"
-              />
-              <MatchMarks />
-            </div>
-          </div>
-          <figcaption className="wrap">
-            <ol className="match-notes">
-              {t.match.notes.map((u) => (
-                <li key={u.title}>
-                  <strong>{u.title}</strong>
-                  <span>{u.text}</span>
-                </li>
-              ))}
-            </ol>
-            <small>{t.match.caption}</small>
-          </figcaption>
-        </figure>
+        <MatchPhoto match={t.match} />
       </section>
 
       <section aria-labelledby="sample-h" className="sect sample">
