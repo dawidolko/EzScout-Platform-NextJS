@@ -3,21 +3,21 @@
    worth writing down. The sample report, the packages, the steps, the record, the questions and the order
    form follow.
    The numbers carry the order of the steps, so this stays an ordered list. */
-import type { Tresc } from './tresc';
-import { FormularzKontaktu } from './FormularzKontaktu';
+import type { Content } from './content';
+import { ContactForm } from './ContactForm';
 import { MatchMarks, PositionMap } from './Drawings';
 
-export function StronaGlowna({ t }: { t: Tresc }) {
+export function HomePage({ t }: { t: Content }) {
   return (
     <>
       <section aria-labelledby="hero-h" className="hero">
         <div className="wrap hero-head">
-          <h1 id="hero-h">{t.hero.tytul}</h1>
+          <h1 id="hero-h">{t.hero.title}</h1>
           <div className="hero-words">
-            <p>{t.hero.opis}</p>
+            <p>{t.hero.text}</p>
             <div className="hero-ways">
-              <a href="#oferta" className="btn">{t.hero.ctaGlowne}</a>
-              <a href="#jak-dzialamy" className="btn btn--line">{t.hero.ctaDrugie}</a>
+              <a href="#packages" className="btn">{t.hero.ctaMain}</a>
+              <a href="#how-we-work" className="btn btn--line">{t.hero.ctaSecond}</a>
             </div>
           </div>
         </div>
@@ -31,7 +31,7 @@ export function StronaGlowna({ t }: { t: Tresc }) {
                 sizes="(max-width: 47.99rem) 215vw, 100vw"
                 width="1920"
                 height="827"
-                alt={t.mecz.alt}
+                alt={t.match.alt}
                 fetchPriority="high"
               />
               <MatchMarks />
@@ -39,23 +39,23 @@ export function StronaGlowna({ t }: { t: Tresc }) {
           </div>
           <figcaption className="wrap">
             <ol className="match-notes">
-              {t.mecz.uwagi.map((u) => (
-                <li key={u.tytul}>
-                  <strong>{u.tytul}</strong>
-                  <span>{u.opis}</span>
+              {t.match.notes.map((u) => (
+                <li key={u.title}>
+                  <strong>{u.title}</strong>
+                  <span>{u.text}</span>
                 </li>
               ))}
             </ol>
-            <small>{t.mecz.podpis}</small>
+            <small>{t.match.caption}</small>
           </figcaption>
         </figure>
       </section>
 
-      <section aria-labelledby="przyklad-h" className="sect sample">
+      <section aria-labelledby="sample-h" className="sect sample">
         <div className="wrap sample-row">
           <div className="sample-side">
-            <h2 id="przyklad-h">{t.przyklad.tytul}</h2>
-            <p>{t.przyklad.opis}</p>
+            <h2 id="sample-h">{t.sample.title}</h2>
+            <p>{t.sample.text}</p>
             <img
               src="/img/marking-560.webp"
               srcSet="/img/marking-560.webp 560w, /img/marking-1020.webp 1020w"
@@ -63,18 +63,18 @@ export function StronaGlowna({ t }: { t: Tresc }) {
               width="1020"
               height="1134"
               loading="lazy"
-              alt={t.przyklad.krycieAlt}
+              alt={t.sample.markingAlt}
             />
           </div>
 
           <article className="report">
             <header>
-              <p>{t.hero.kartaNadtytul}</p>
-              <h3>{t.hero.kartaTytul}</h3>
-              <p className="report-mark">{t.hero.kartaZnacznik}</p>
+              <p>{t.hero.cardIntro}</p>
+              <h3>{t.hero.cardTitle}</h3>
+              <p className="report-mark">{t.hero.cardMark}</p>
             </header>
             <dl className="ratings">
-              {t.hero.kartaOceny.map(([name, score]) => (
+              {t.hero.cardRatings.map(([name, score]) => (
                 <div key={name}>
                   <dt>{name}</dt>
                   <dd>
@@ -89,40 +89,40 @@ export function StronaGlowna({ t }: { t: Tresc }) {
             </dl>
             <div className="report-end">
               <figure>
-                <PositionMap label={t.przyklad.mapaAlt} />
-                <figcaption>{t.przyklad.mapa}</figcaption>
+                <PositionMap label={t.sample.mapAlt} />
+                <figcaption>{t.sample.map}</figcaption>
               </figure>
               <div>
-                <h4>{t.przyklad.wniosek}</h4>
-                <p>{t.hero.kartaWniosek}</p>
+                <h4>{t.sample.conclusion}</h4>
+                <p>{t.hero.cardConclusion}</p>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="oferta" aria-labelledby="oferta-h" className="sect">
+      <section id="packages" aria-labelledby="packages-h" className="sect">
         <div className="wrap">
           <div className="sect-head">
-            <h2 id="oferta-h">{t.oferta.tytul}</h2>
-            <p>{t.oferta.opis}</p>
+            <h2 id="packages-h">{t.packages.title}</h2>
+            <p>{t.packages.text}</p>
           </div>
           <ul className="packs">
-            {t.pakiety.map((p) => (
-              <li key={p.nazwa} className={p.wyrozniony ? 'pack pack--marked' : 'pack'}>
+            {t.packageList.map((p) => (
+              <li key={p.name} className={p.marked ? 'pack pack--marked' : 'pack'}>
                 <div className="pack-name">
-                  <h3>{p.nazwa}</h3>
-                  <p className="pack-price">{p.cena}</p>
-                  {p.wyrozniony && <p className="pack-tag">{t.oferta.wyrozniony}</p>}
+                  <h3>{p.name}</h3>
+                  <p className="pack-price">{p.price}</p>
+                  {p.marked && <p className="pack-tag">{t.packages.marked}</p>}
                 </div>
-                <p className="pack-text">{p.opis}</p>
+                <p className="pack-text">{p.text}</p>
                 <ul className="pack-list">
-                  {p.punkty.map((term) => (
+                  {p.terms.map((term) => (
                     <li key={term}>{term}</li>
                   ))}
                 </ul>
-                <a href="#kontakt" className={p.wyrozniony ? 'btn' : 'btn btn--line'}>
-                  {t.oferta.zamow} <span className="sr-only">{t.oferta.zamowSr.replace('{n}', p.nazwa)}</span>
+                <a href="#contact" className={p.marked ? 'btn' : 'btn btn--line'}>
+                  {t.packages.order} <span className="sr-only">{t.packages.orderSr.replace('{n}', p.name)}</span>
                 </a>
               </li>
             ))}
@@ -130,36 +130,36 @@ export function StronaGlowna({ t }: { t: Tresc }) {
         </div>
       </section>
 
-      <section id="jak-dzialamy" aria-labelledby="jak-h" className="sect sect--pitch">
+      <section id="how-we-work" aria-labelledby="how-h" className="sect sect--pitch">
         <div className="wrap steps-row">
           <div>
-            <h2 id="jak-h">{t.jak.tytul}</h2>
-            <p>{t.jak.opis}</p>
+            <h2 id="how-h">{t.how.title}</h2>
+            <p>{t.how.text}</p>
           </div>
           <ol className="steps">
-            {t.jak.kroki.map((k) => (
-              <li key={k.tytul}>
-                <h3>{k.tytul}</h3>
-                <p>{k.opis}</p>
+            {t.how.steps.map((k) => (
+              <li key={k.title}>
+                <h3>{k.title}</h3>
+                <p>{k.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="skutecznosc" aria-labelledby="skut-h" className="sect">
+      <section id="results" aria-labelledby="results-h" className="sect">
         <div className="wrap record-row">
           <div className="record-text">
-            <h2 id="skut-h">{t.skutecznosc.tytul}</h2>
-            <p>{t.skutecznosc.akapit1}</p>
-            <p>{t.skutecznosc.akapit2}</p>
+            <h2 id="results-h">{t.results.title}</h2>
+            <p>{t.results.paragraph1}</p>
+            <p>{t.results.paragraph2}</p>
           </div>
           <dl className="record">
-            {t.liczby.map((l) => (
-              <div key={l.etykieta}>
-                <dt>{l.etykieta}</dt>
-                <dd className="record-value">{l.wartosc}</dd>
-                <dd>{l.opis}</dd>
+            {t.figures.map((l) => (
+              <div key={l.label}>
+                <dt>{l.label}</dt>
+                <dd className="record-value">{l.value}</dd>
+                <dd>{l.text}</dd>
               </div>
             ))}
           </dl>
@@ -168,21 +168,21 @@ export function StronaGlowna({ t }: { t: Tresc }) {
 
       <section id="faq" aria-labelledby="faq-h" className="sect sect--grey">
         <div className="wrap faq-row">
-          <h2 id="faq-h">{t.faq.tytul}</h2>
+          <h2 id="faq-h">{t.faq.title}</h2>
           <div className="faq">
-            {t.faq.pytania.map((p) => (
-              <details key={p.pytanie}>
+            {t.faq.questions.map((p) => (
+              <details key={p.question}>
                 <summary>
-                  <span>{p.pytanie}</span>
+                  <span>{p.question}</span>
                 </summary>
-                <p>{p.odpowiedz}</p>
+                <p>{p.answer}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="kontakt" aria-labelledby="kontakt-h" className="order">
+      <section id="contact" aria-labelledby="contact-h" className="order">
         <img
           src="/img/keeper-720.webp"
           srcSet="/img/keeper-720.webp 720w, /img/keeper-1500.webp 1500w"
@@ -190,12 +190,12 @@ export function StronaGlowna({ t }: { t: Tresc }) {
           width="1500"
           height="1000"
           loading="lazy"
-          alt={t.bramkarzAlt}
+          alt={t.keeperAlt}
         />
         <div className="order-words">
-          <h2 id="kontakt-h">{t.kontakt.tytul}</h2>
-          <p>{t.kontakt.opis}</p>
-          <FormularzKontaktu t={t} />
+          <h2 id="contact-h">{t.contact.title}</h2>
+          <p>{t.contact.text}</p>
+          <ContactForm t={t} />
         </div>
       </section>
     </>

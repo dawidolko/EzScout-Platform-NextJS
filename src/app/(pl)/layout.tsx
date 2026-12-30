@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import '../globals.css';
 import { fontVariables } from '../fonts';
 import { CONTENT_SECURITY_POLICY } from '../csp';
-import { TRESC } from '@/components/tresc';
+import { CONTENT } from '@/components/content';
+import { OldAnchors } from '@/components/OldAnchors';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 
-const t = TRESC['pl'];
+const t = CONTENT['pl'];
 
 const OG_ALT = 'Strona główna EzScout po angielsku: hasło o raporcie skautingowym nad zdjęciem meczu z trzema ponumerowanymi chwilami';
 
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   referrer: 'strict-origin-when-cross-origin',
 };
 
-const daneStrukturalne = {
+const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -76,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script src="/support/support-button.js" defer></script>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(daneStrukturalne) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body>
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader t={t} />
         <main id="main-content">{children}</main>
         <SiteFooter t={t} />
+        <OldAnchors />
       </body>
     </html>
   );

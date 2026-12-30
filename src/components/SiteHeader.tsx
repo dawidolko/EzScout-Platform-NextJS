@@ -7,10 +7,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { Tresc } from './tresc';
+import type { Content } from './content';
 import NavSupport, { NavSupportMenu } from './support/NavSupport';
 
-export function SiteHeader({ t }: { t: Tresc }) {
+export function SiteHeader({ t }: { t: Content }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('');
 
@@ -24,7 +24,7 @@ export function SiteHeader({ t }: { t: Tresc }) {
   }, [open]);
 
   useEffect(() => {
-    const sections = ['oferta', 'jak-dzialamy', 'skutecznosc', 'faq', 'kontakt'].flatMap((id) => {
+    const sections = ['packages', 'how-we-work', 'results', 'faq', 'contact'].flatMap((id) => {
       const el = document.getElementById(id);
       return el ? [el] : [];
     });
@@ -42,32 +42,32 @@ export function SiteHeader({ t }: { t: Tresc }) {
   }, []);
 
   const links = [
-    { href: '#oferta', label: t.nav.oferta },
-    { href: '#jak-dzialamy', label: t.nav.jak },
-    { href: '#skutecznosc', label: t.nav.skutecznosc },
+    { href: '#packages', label: t.nav.packages },
+    { href: '#how-we-work', label: t.nav.how },
+    { href: '#results', label: t.nav.results },
     { href: '#faq', label: t.nav.faq },
   ];
 
   const languageLink = (
     <a
-      href={t.jezyk.drugiHref}
-      hrefLang={t.jezyk.drugiLang}
-      lang={t.jezyk.drugiLang}
-      aria-label={`${t.jezyk.drugi}: ${t.jezyk.etykieta}`}
+      href={t.language.otherHref}
+      hrefLang={t.language.otherLang}
+      lang={t.language.otherLang}
+      aria-label={`${t.language.other}: ${t.language.label}`}
       className="lang-label"
     >
-      {t.jezyk.drugi}
+      {t.language.other}
     </a>
   );
 
   return (
     <header className="masthead">
       <div className="wrap masthead-row">
-        <a href={t.sciezka} className="wordmark">
+        <a href={t.path} className="wordmark">
           EzScout
         </a>
 
-        <nav aria-label={t.menu.etykieta} className="nav">
+        <nav aria-label={t.menu.label} className="nav">
           <ul>
             {links.map((l) => (
               <li key={l.href}>
@@ -77,7 +77,7 @@ export function SiteHeader({ t }: { t: Tresc }) {
               </li>
             ))}
             <li>
-              <a href="#kontakt" className="btn btn--small" aria-current={current === '#kontakt' ? 'location' : undefined}>
+              <a href="#contact" className="btn btn--small" aria-current={current === '#contact' ? 'location' : undefined}>
                 {t.nav.cta}
               </a>
             </li>
@@ -91,18 +91,18 @@ export function SiteHeader({ t }: { t: Tresc }) {
             type="button"
             className="menu-toggle"
             aria-expanded={open}
-            aria-controls="menu-mobilne"
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? t.menu.zamknij : t.menu.otworz}
+            {open ? t.menu.close : t.menu.open}
           </button>
         </div>
       </div>
 
       {open && (
-        <nav id="menu-mobilne" aria-label={t.menu.etykietaMobil} className="drawer">
+        <nav id="mobile-menu" aria-label={t.menu.labelMobile} className="drawer">
           <ul className="wrap">
-            {[...links, { href: '#kontakt', label: t.nav.cta }].map((l) => (
+            {[...links, { href: '#contact', label: t.nav.cta }].map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)}>
                   {l.label}

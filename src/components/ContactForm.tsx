@@ -6,11 +6,11 @@
 'use client';
 
 import { useState } from 'react';
-import type { Tresc } from './tresc';
+import type { Content } from './content';
 
-type Errors = Partial<Record<'imie' | 'email' | 'wiadomosc', string>>;
+type Errors = Partial<Record<'name' | 'email' | 'message', string>>;
 
-export function FormularzKontaktu({ t }: { t: Tresc }) {
+export function ContactForm({ t }: { t: Content }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
@@ -19,13 +19,13 @@ export function FormularzKontaktu({ t }: { t: Tresc }) {
     const data = new FormData(e.currentTarget);
     const next: Errors = {};
 
-    const name = String(data.get('imie') ?? '').trim();
+    const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
-    const message = String(data.get('wiadomosc') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
 
-    if (name.length < 2) next.imie = t.kontakt.bledy.imie;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) next.email = t.kontakt.bledy.email;
-    if (message.length < 20) next.wiadomosc = t.kontakt.bledy.wiadomosc;
+    if (name.length < 2) next.name = t.contact.errors.name;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) next.email = t.contact.errors.email;
+    if (message.length < 20) next.message = t.contact.errors.message;
 
     setErrors(next);
     setSent(Object.keys(next).length === 0);
@@ -34,27 +34,27 @@ export function FormularzKontaktu({ t }: { t: Tresc }) {
   return (
     <form noValidate onSubmit={handleSubmit} className="order-form">
       <div className="field">
-        <label htmlFor="imie">
-          {t.kontakt.imie} <span className="field-mark">*</span>
+        <label htmlFor="name">
+          {t.contact.name} <span className="field-mark">*</span>
         </label>
         <input
-          id="imie"
-          name="imie"
+          id="name"
+          name="name"
           type="text"
           autoComplete="name"
-          aria-invalid={Boolean(errors.imie)}
-          aria-describedby={errors.imie ? 'imie-blad' : undefined}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? 'name-error' : undefined}
         />
-        {errors.imie && (
-          <p id="imie-blad" className="field-error">
-            {errors.imie}
+        {errors.name && (
+          <p id="name-error" className="field-error">
+            {errors.name}
           </p>
         )}
       </div>
 
       <div className="field">
         <label htmlFor="email">
-          {t.kontakt.email} <span className="field-mark">*</span>
+          {t.contact.email} <span className="field-mark">*</span>
         </label>
         <input
           id="email"
@@ -62,44 +62,44 @@ export function FormularzKontaktu({ t }: { t: Tresc }) {
           type="email"
           autoComplete="email"
           aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? 'email-blad' : undefined}
+          aria-describedby={errors.email ? 'email-error' : undefined}
         />
         {errors.email && (
-          <p id="email-blad" className="field-error">
+          <p id="email-error" className="field-error">
             {errors.email}
           </p>
         )}
       </div>
 
       <div className="field field--wide">
-        <label htmlFor="wiadomosc">
-          {t.kontakt.wiadomosc} <span className="field-mark">*</span>
+        <label htmlFor="message">
+          {t.contact.message} <span className="field-mark">*</span>
         </label>
         <textarea
-          id="wiadomosc"
-          name="wiadomosc"
+          id="message"
+          name="message"
           rows={5}
-          aria-invalid={Boolean(errors.wiadomosc)}
-          aria-describedby={errors.wiadomosc ? 'wiadomosc-blad' : 'wiadomosc-podpowiedz'}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'message-error' : 'message-hint'}
         />
-        {errors.wiadomosc ? (
-          <p id="wiadomosc-blad" className="field-error">
-            {errors.wiadomosc}
+        {errors.message ? (
+          <p id="message-error" className="field-error">
+            {errors.message}
           </p>
         ) : (
-          <p id="wiadomosc-podpowiedz" className="field-hint">
-            {t.kontakt.podpowiedz}
+          <p id="message-hint" className="field-hint">
+            {t.contact.hint}
           </p>
         )}
       </div>
 
       <div className="form-foot">
         <button type="submit" className="btn">
-          {t.kontakt.wyslij}
+          {t.contact.send}
         </button>
 
         <p aria-live="polite" className="form-status">
-          {sent && <span>{t.kontakt.sukces}</span>}
+          {sent && <span>{t.contact.success}</span>}
         </p>
       </div>
     </form>

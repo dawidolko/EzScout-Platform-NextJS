@@ -1,6 +1,6 @@
-import { TRESC } from '@/components/tresc';
-import { StronaGlowna } from '@/components/StronaGlowna';
+import { CONTENT } from '@/components/content';
+import { HomePage } from '@/components/HomePage';
 
 export default function Page() {
-  return <StronaGlowna t={TRESC['en']} />;
+  return <HomePage t={CONTENT['en']} />;
 }

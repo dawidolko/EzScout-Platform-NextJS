@@ -2,6 +2,10 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
+## Unreleased
+
+- The addresses of the sections are in English in both languages: `#packages`, `#how-we-work`, `#results` and `#contact`. Links with the old Polish names still open the right section.
+
 ## 2.1.1 (2026-12-26)
 
 New pictures for shared links.

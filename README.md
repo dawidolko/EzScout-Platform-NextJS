@@ -39,11 +39,11 @@ There is no backend and no database. The whole site is prerendered to files and 
 
 | Hero — the offer in one screen                                                                  | Packages                                                                        |
 | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| ![The EzScout hero: the headline over a match photograph with three numbered notes](docs/screenshots/hero.webp)                | ![The four scouting packages in rows, the most ordered one on green](docs/screenshots/oferta.webp)        |
+| ![The EzScout hero: the headline over a match photograph with three numbered notes](docs/screenshots/hero.webp)                | ![The four scouting packages in rows, the most ordered one on green](docs/screenshots/packages.webp)        |
 
 | How the service works                                                             | Frequently asked questions                                              |
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![The three steps of an order on a green surface](docs/screenshots/jak-dzialamy.webp) | ![The frequently asked questions as a list that opens](docs/screenshots/faq.webp) |
+| ![The three steps of an order on a green surface](docs/screenshots/how-we-work.webp) | ![The frequently asked questions as a list that opens](docs/screenshots/faq.webp) |
 
 ## Application Layer
 
@@ -51,7 +51,7 @@ There is no backend and no database. The whole site is prerendered to files and 
 | ---------------- | ------------------------------------------------------------------------------------------- |
 | `src/app`        | Routing, document metadata, fonts, JSON-LD and the 404 page. Two language routes, fully prerendered. |
 | `src/components` | The page, header, footer and enquiry form. Only the header and the form run in the browser. |
-| `src/components/tresc.ts` | All copy in both languages: packages, process steps, figures and FAQ entries. Editing the offer never means editing markup. |
+| `src/components/content.ts` | All copy in both languages: packages, process steps, figures and FAQ entries. Editing the offer never means editing markup. |
 | `src/components/Drawings.tsx` | The inline SVG drawings: the duel map of the sample report and the marks over the match photograph. |
 | `src/app/globals.css`    | Design tokens and every surface on the page. Components use named classes and read tokens from here. |
 
@@ -151,12 +151,13 @@ src/
 │   ├── global-not-found.tsx
 │   └── globals.css       design tokens and surfaces
 └── components/
-    ├── tresc.ts          all copy in both languages
-    ├── StronaGlowna.tsx  every section of the page
+    ├── content.ts        all copy in both languages
+    ├── HomePage.tsx      every section of the page
     ├── Drawings.tsx      inline SVG drawings
     ├── SiteHeader.tsx    navigation and the phone menu
     ├── SiteFooter.tsx
-    └── FormularzKontaktu.tsx
+    ├── ContactForm.tsx
+    └── OldAnchors.tsx    old Polish section links lead to the new ids
 ```
 
 ## Support
